@@ -4,16 +4,27 @@ description: Wiki Loves Folklore Bangladesh is the national edition of the inter
 hero: home
 # Hero slideshow: files from data/gallery.yml, shown in this order.
 hero_slides:
+  - "The Festival of Colors Where Joyful Hearts Unite in a Burst of Powder and Song, Transforming Streets into Living Rainbows and Generations into Carriers of Tradition, Celebrating Love, Renewal, and the Triumph of Light Over Darkness8.jpg"
   - "Rhythms of Devotion, Rakher Upobash Gathering.jpg"
+  - "Sunflower Field Joy.jpg"
   - "Awaiting Prayer, Gathering for Khutbah and Namaz.jpg"
+  - "Drying Colorful Cloth.jpg"
   - "Cultural Harmony in Motion.jpg"
+  - "The colorful heritage of Bangladesh.jpg"
   - "Rakher Upobas,Barodi 157.jpg"
+  - "Churi for ladies 01.jpg"
   - "Girls in Bangladesh.jpg"
+  - "Harvest of Colors.jpg"
   - "A saint blows his horn.jpg"
+  - "Celebrating traditional dolkach festival in Bangladesh8.jpg"
   - "Riding horse for leaving.jpg"
+  - "Celebrating the Hindu festival Holi.jpg"
   - "Artisans are busy making Durga Idols.jpg"
+  - "Weaving Jamdani 02.jpg"
   - "A Baul Singer’s Journey.jpg"
+  - "Colourful Biwsho ijtema.jpg"
   - "01 MD HASANUR RAHMAN MARUF.jpg"
+  - "Immersion of the idol in the sea during Durga Puja.jpg"
   - "Dried padma river.jpg"
 ---
 
