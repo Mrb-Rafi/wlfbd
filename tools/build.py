@@ -25,7 +25,8 @@ LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 COMMONS = "https://commons.wikimedia.org/wiki/"
 ASSET_VERSION = "15"
 
-NAV = [("Home", "/"), ("Winners", "/winners/"), ("Gallery", "/gallery/"), ("Take part", "/participate/"), ("Editions", "/editions/"), ("Licence", "/licence/")]
+NAV = [("Home", "/"), ("Winners", "/winners/"), ("Gallery", "/gallery/"), ("Take part", "/participate/"), ("Editions", "/editions/")]
+FOOTER_NAV = NAV + [("Licence", "/licence/")]   # the licence is linked from the footer only
 STAT_RE = re.compile(r"^\*\*([~\d][^*]*)\*\*\s*(.*)$")
 SHADOWS = ["green", "red", "blue", "yellow", "coral", "navy"]
 
@@ -595,9 +596,9 @@ def out_path(url: str) -> Path:
     return ROOT / url.strip("/") / "index.html" if url != "/" else ROOT / "index.html"
 
 
-def nav_html(url: str) -> str:
+def nav_html(url: str, links: list = NAV) -> str:
     items = []
-    for label, href in NAV:
+    for label, href in links:
         current = url == href or (href != "/" and url.startswith(href))
         aria = ' aria-current="page"' if current else ""
         items.append(f'<li><a href="{href}"{aria}>{label}</a></li>')
@@ -642,6 +643,7 @@ def main() -> None:
             .replace("{{canonical}}", SITE_URL + p["url"])
             .replace("{{licence}}", LICENCE_URL)
             .replace("{{v}}", ASSET_VERSION)
+            .replace("{{footer_nav}}", nav_html(p["url"], FOOTER_NAV))
             .replace("{{nav}}", nav_html(p["url"]))
             .replace("{{body}}", render_page(fm, p["md"], ctx))
         )

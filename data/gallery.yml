@@ -2,6 +2,8 @@
 # Bangladesh editions of Wiki Loves Folklore (2024-2026). All CC BY-SA 4.0.
 # Found by intersecting "Images from Wiki Loves Folklore <year> in Bangladesh"
 # with "Featured pictures on Wikimedia Commons" and "Quality images".
+# The gallery page shows quality images in this order: the most colourful
+# cultural and religious photos first, series spread apart, flowers last.
 photos:
 - file: Havesting red chilies 32.jpg
   title: Harvesting red chillies
@@ -66,13 +68,433 @@ photos:
   featured: true
   w: 3888
   h: 2592
-- file: Cosmos bipinnatus flower and foliage, Dhaka, Bangladesh 02.jpg
-  title: Cosmos bipinnatus flower and foliage, Dhaka, Bangladesh
-  author: A S M Jobaer
+- file: Handcrafted.jpg
+  title: Handcrafted
+  author: Mahinur11
+  year: 2025
+  featured: false
+  w: 3485
+  h: 2613
+- file: 02 Laal Kach Festival In Bangladesh Kazi Salahuddin Razu.jpg
+  title: Laal Kach Festival In Bangladesh
+  author: Salahuddinrazu
+  year: 2025
+  featured: false
+  w: 4542
+  h: 3028
+- file: Eid shopping at market 18.jpg
+  title: Eid shopping at market
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4000
+  h: 6000
+- file: Air filled with colours of joy.jpg
+  title: Air filled with colours of joy
+  author: TomalDassg
+  year: 2025
+  featured: false
+  w: 4774
+  h: 3184
+- file: Colors of peace.jpg
+  title: Colors of peace
+  author: Mahinur11
+  year: 2024
+  featured: false
+  w: 3921
+  h: 2940
+- file: 09 Rakher Upobash Festival In Bangladesh Kazi Salahuddin Razu.jpg
+  title: Rakher Upobash Festival In Bangladesh
+  author: Salahuddinrazu
+  year: 2025
+  featured: false
+  w: 8192
+  h: 5464
+- file: Remembering Baul fakir.jpg
+  title: Remembering Baul fakir
+  author: Sultan Ahmed Niloy
+  year: 2025
+  featured: false
+  w: 5640
+  h: 3760
+- file: Traditional floating fruits market 03.jpg
+  title: Traditional floating fruits market
+  author: Azimronnie
   year: 2026
+  featured: false
+  w: 5272
+  h: 3948
+- file: All souls day.jpg
+  title: All souls day
+  author: Sultan Ahmed Niloy
+  year: 2025
+  featured: false
+  w: 5472
+  h: 3650
+- file: Clown at Mishti Mela 2024 2.jpg
+  title: Clown at Mishti Mela 2024
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4000
+  h: 6000
+- file: Puran Dhaka Ifter Bazar 53.jpg
+  title: Puran Dhaka Ifter Bazar
+  author: A S M Jobaer
+  year: 2025
   featured: false
   w: 6000
   h: 4000
+- file: Traditional indigenous materials at Parbatya Mela 2024 27.jpg
+  title: Traditional indigenous materials at Parbatya Mela 2024
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4000
+  h: 6000
+- file: Baitul Mukarram National Mosque,Dhaka 165.jpg
+  title: Baitul Mukarram National Mosque, Dhaka
+  author: Frameofashik
+  year: 2025
+  featured: false
+  w: 6000
+  h: 4000
+- file: Eid shopping at market 19.jpg
+  title: Eid shopping at market
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 6000
+  h: 4000
+- file: 08 Rakher Upobash Festival In Bangladesh Kazi Salahuddin Razu.jpg
+  title: Rakher Upobash Festival In Bangladesh
+  author: Salahuddinrazu
+  year: 2025
+  featured: false
+  w: 8192
+  h: 5464
+- file: Craft fair and folk festival Bangladesh 2024 at Sonargaon museum 107.jpg
+  title: Craft fair and folk festival Bangladesh 2024 at Sonargaon museum
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4000
+  h: 6000
+- file: A Light of Devotion in Loknath Temple.jpg
+  title: A Light of Devotion in Loknath Temple
+  author: Masumcity
+  year: 2025
+  featured: false
+  w: 3713
+  h: 4962
+- file: Balloon seller at valentines day.jpg
+  title: Balloon seller at valentines day
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4000
+  h: 6000
+- file: Victory on the waves.jpg
+  title: Victory on the waves
+  author: Sohelchy07
+  year: 2025
+  featured: false
+  w: 5223
+  h: 3482
+- file: Garo people at khagrachori 04.jpg
+  title: Garo people at khagrachori
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4553
+  h: 3931
+- file: Puran Dhaka Ifter Bazar 10.jpg
+  title: Puran Dhaka Ifter Bazar
+  author: A S M Jobaer
+  year: 2025
+  featured: false
+  w: 6000
+  h: 4000
+- file: Clown at Mishti Mela 2024 4.jpg
+  title: Clown at Mishti Mela 2024
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4000
+  h: 6000
+- file: Baitul Mukarram National Mosque,Dhaka 181.jpg
+  title: Baitul Mukarram National Mosque, Dhaka
+  author: Frameofashik
+  year: 2025
+  featured: false
+  w: 4000
+  h: 6000
+- file: Rickshaw puller at Khilgaon, dhaka 02.jpg
+  title: Rickshaw puller at Khilgaon, dhaka
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4000
+  h: 6000
+- file: Traditional house paintings in a Koch tribal village.jpg
+  title: Traditional house paintings in a Koch tribal village
+  author: Nayeem01771031233
+  year: 2025
+  featured: false
+  w: 4259
+  h: 2839
+- file: Craft fair and folk festival Bangladesh 2024 at Sonargaon museum 93.jpg
+  title: Craft fair and folk festival Bangladesh 2024 at Sonargaon museum
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 6000
+  h: 4000
+- file: Magical City Dhaka 04.jpg
+  title: Magical City Dhaka
+  author: A S M Jobaer
+  year: 2025
+  featured: false
+  w: 6000
+  h: 4000
+- file: Bamboo Hookah at khagrachori 03.jpg
+  title: Bamboo Hookah at khagrachori
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4000
+  h: 6000
+- file: After collecting tea leaves all day, she heads home.jpg
+  title: After collecting tea leaves all day, she heads home
+  author: Cdasbd
+  year: 2025
+  featured: false
+  w: 3408
+  h: 2272
+- file: Puran Dhaka Ifter Bazar 06.jpg
+  title: Puran Dhaka Ifter Bazar
+  author: A S M Jobaer
+  year: 2025
+  featured: false
+  w: 4000
+  h: 6000
+- file: Garo people at khagrachori 08.jpg
+  title: Garo people at khagrachori
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 6000
+  h: 4000
+- file: Traditional floating fruits market 02.jpg
+  title: Traditional floating fruits market
+  author: Azimronnie
+  year: 2026
+  featured: false
+  w: 5272
+  h: 3948
+- file: Banana selling at Khagrachori.jpg
+  title: Banana selling at Khagrachori
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 6000
+  h: 4000
+- file: A light in the dark 09.jpg
+  title: A light in the dark
+  author: A S M Jobaer
+  year: 2025
+  featured: false
+  w: 4624
+  h: 3468
+- file: Labeo rohita at traditional holiday market.jpg
+  title: Labeo rohita at traditional holiday market
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 6000
+  h: 4000
+- file: Roasted coffee beans on the surface. 02.jpg
+  title: Roasted coffee beans on the surface
+  author: A S M Jobaer
+  year: 2025
+  featured: false
+  w: 4898
+  h: 3265
+- file: Beggar at Holiday market.jpg
+  title: Beggar at Holiday market
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4000
+  h: 6000
+- file: Baitul Mukarram National Mosque,Dhaka 168.jpg
+  title: Baitul Mukarram National Mosque, Dhaka
+  author: Frameofashik
+  year: 2025
+  featured: false
+  w: 4000
+  h: 6000
+- file: Holiday Market at Motijheel,Dhaka 77.jpg
+  title: Holiday Market at Motijheel, Dhaka
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4000
+  h: 6000
+- file: Art Market by Shilpakala Academy 2024 87.jpg
+  title: Art Market by Shilpakala Academy 2024
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 6000
+  h: 4000
+- file: Traditional floating fruits market 01.jpg
+  title: Traditional floating fruits market
+  author: Azimronnie
+  year: 2026
+  featured: false
+  w: 5272
+  h: 3948
+- file: Eid shopping at market 94.jpg
+  title: Eid shopping at market
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4000
+  h: 6000
+- file: Worker at Dhaka 3.jpg
+  title: Worker at Dhaka
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4000
+  h: 6000
+- file: Street seller selling pickles.jpg
+  title: Street seller selling pickles
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4000
+  h: 6000
+- file: Roasted coffee beans on the surface. 01.jpg
+  title: Roasted coffee beans on the surface
+  author: A S M Jobaer
+  year: 2025
+  featured: false
+  w: 4898
+  h: 3265
+- file: Wood workers at Khilgaon, dhaka 24.jpg
+  title: Wood workers at Khilgaon, dhaka
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 6000
+  h: 4000
+- file: Holiday Market at Motijheel,Dhaka 53.jpg
+  title: Holiday Market at Motijheel, Dhaka
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4000
+  h: 6000
+- file: Eid shopping at market 80.jpg
+  title: Eid shopping at market
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 6000
+  h: 4000
+- file: Bangladesh Railway train 05.jpg
+  title: Bangladesh Railway train
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 6000
+  h: 4000
+- file: Iftari selling at Dhaka 24.jpg
+  title: Iftari selling at Dhaka
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4814
+  h: 3367
+- file: Garo people at khagrachori 06.jpg
+  title: Garo people at khagrachori
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 6000
+  h: 4000
+- file: Wood workers at Khilgaon, dhaka 05.jpg
+  title: Wood workers at Khilgaon, dhaka
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4000
+  h: 6000
+- file: Holiday Market at Motijheel,Dhaka 51.jpg
+  title: Holiday Market at Motijheel, Dhaka
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4000
+  h: 6000
+- file: Rickshaw puller at Khilgaon, dhaka 04.jpg
+  title: Rickshaw puller at Khilgaon, dhaka
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4000
+  h: 6000
+- file: Beggar at Dhaka 03.jpg
+  title: Beggar at Dhaka
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4000
+  h: 6000
+- file: Iftari selling at Khilgaon 47.jpg
+  title: Iftari selling at Khilgaon
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 6000
+  h: 4000
+- file: Eid shopping at market 04.jpg
+  title: Eid shopping at market
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4000
+  h: 6000
+- file: Iftari selling at Dhaka 21.jpg
+  title: Iftari selling at Dhaka
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4000
+  h: 6000
+- file: Beggars at khilgaon 08.jpg
+  title: Beggars at khilgaon
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4000
+  h: 6000
+- file: Rickshaw puller at Khilgaon, dhaka 17.jpg
+  title: Rickshaw puller at Khilgaon, dhaka
+  author: Wasiul Bahar
+  year: 2024
+  featured: false
+  w: 4000
+  h: 6000
+- file: Sunflower in Bloom 07.jpg
+  title: Sunflower in Bloom
+  author: A S M Jobaer
+  year: 2026
+  featured: false
+  w: 4000
+  h: 6000
 - file: Cosmos bipinnatus flower with prominent disk florets, Dhaka 02.jpg
   title: Cosmos bipinnatus flower with prominent disk florets, Dhaka
   author: A S M Jobaer
@@ -94,90 +516,13 @@ photos:
   featured: false
   w: 6000
   h: 4000
-- file: Sunflower in Bloom 07.jpg
-  title: Sunflower in Bloom
+- file: Cosmos bipinnatus flower and foliage, Dhaka, Bangladesh 02.jpg
+  title: Cosmos bipinnatus flower and foliage, Dhaka, Bangladesh
   author: A S M Jobaer
   year: 2026
   featured: false
-  w: 4000
-  h: 6000
-- file: Traditional floating fruits market 01.jpg
-  title: Traditional floating fruits market
-  author: Azimronnie
-  year: 2026
-  featured: false
-  w: 5272
-  h: 3948
-- file: Traditional floating fruits market 02.jpg
-  title: Traditional floating fruits market
-  author: Azimronnie
-  year: 2026
-  featured: false
-  w: 5272
-  h: 3948
-- file: Traditional floating fruits market 03.jpg
-  title: Traditional floating fruits market
-  author: Azimronnie
-  year: 2026
-  featured: false
-  w: 5272
-  h: 3948
-- file: 02 Laal Kach Festival In Bangladesh Kazi Salahuddin Razu.jpg
-  title: Laal Kach Festival In Bangladesh
-  author: Salahuddinrazu
-  year: 2025
-  featured: false
-  w: 4542
-  h: 3028
-- file: 08 Rakher Upobash Festival In Bangladesh Kazi Salahuddin Razu.jpg
-  title: Rakher Upobash Festival In Bangladesh
-  author: Salahuddinrazu
-  year: 2025
-  featured: false
-  w: 8192
-  h: 5464
-- file: 09 Rakher Upobash Festival In Bangladesh Kazi Salahuddin Razu.jpg
-  title: Rakher Upobash Festival In Bangladesh
-  author: Salahuddinrazu
-  year: 2025
-  featured: false
-  w: 8192
-  h: 5464
-- file: A Light of Devotion in Loknath Temple.jpg
-  title: A Light of Devotion in Loknath Temple
-  author: Masumcity
-  year: 2025
-  featured: false
-  w: 3713
-  h: 4962
-- file: A light in the dark 09.jpg
-  title: A light in the dark
-  author: A S M Jobaer
-  year: 2025
-  featured: false
-  w: 4624
-  h: 3468
-- file: After collecting tea leaves all day, she heads home.jpg
-  title: After collecting tea leaves all day, she heads home
-  author: Cdasbd
-  year: 2025
-  featured: false
-  w: 3408
-  h: 2272
-- file: Air filled with colours of joy.jpg
-  title: Air filled with colours of joy
-  author: TomalDassg
-  year: 2025
-  featured: false
-  w: 4774
-  h: 3184
-- file: All souls day.jpg
-  title: All souls day
-  author: Sultan Ahmed Niloy
-  year: 2025
-  featured: false
-  w: 5472
-  h: 3650
+  w: 6000
+  h: 4000
 - file: Art of Dried Fish Processing.jpg
   title: Art of Dried Fish Processing
   author: Muhammad Amdad Hossain
@@ -185,41 +530,6 @@ photos:
   featured: false
   w: 3352
   h: 2514
-- file: Baitul Mukarram National Mosque,Dhaka 165.jpg
-  title: Baitul Mukarram National Mosque, Dhaka
-  author: Frameofashik
-  year: 2025
-  featured: false
-  w: 6000
-  h: 4000
-- file: Baitul Mukarram National Mosque,Dhaka 168.jpg
-  title: Baitul Mukarram National Mosque, Dhaka
-  author: Frameofashik
-  year: 2025
-  featured: false
-  w: 4000
-  h: 6000
-- file: Baitul Mukarram National Mosque,Dhaka 181.jpg
-  title: Baitul Mukarram National Mosque, Dhaka
-  author: Frameofashik
-  year: 2025
-  featured: false
-  w: 4000
-  h: 6000
-- file: Handcrafted.jpg
-  title: Handcrafted
-  author: Mahinur11
-  year: 2025
-  featured: false
-  w: 3485
-  h: 2613
-- file: Magical City Dhaka 04.jpg
-  title: Magical City Dhaka
-  author: A S M Jobaer
-  year: 2025
-  featured: false
-  w: 6000
-  h: 4000
 - file: Old pottery.jpg
   title: Old pottery
   author: Mahinur11
@@ -227,48 +537,6 @@ photos:
   featured: false
   w: 4000
   h: 3000
-- file: Puran Dhaka Ifter Bazar 06.jpg
-  title: Puran Dhaka Ifter Bazar
-  author: A S M Jobaer
-  year: 2025
-  featured: false
-  w: 4000
-  h: 6000
-- file: Puran Dhaka Ifter Bazar 10.jpg
-  title: Puran Dhaka Ifter Bazar
-  author: A S M Jobaer
-  year: 2025
-  featured: false
-  w: 6000
-  h: 4000
-- file: Puran Dhaka Ifter Bazar 53.jpg
-  title: Puran Dhaka Ifter Bazar
-  author: A S M Jobaer
-  year: 2025
-  featured: false
-  w: 6000
-  h: 4000
-- file: Remembering Baul fakir.jpg
-  title: Remembering Baul fakir
-  author: Sultan Ahmed Niloy
-  year: 2025
-  featured: false
-  w: 5640
-  h: 3760
-- file: Roasted coffee beans on the surface. 01.jpg
-  title: Roasted coffee beans on the surface
-  author: A S M Jobaer
-  year: 2025
-  featured: false
-  w: 4898
-  h: 3265
-- file: Roasted coffee beans on the surface. 02.jpg
-  title: Roasted coffee beans on the surface
-  author: A S M Jobaer
-  year: 2025
-  featured: false
-  w: 4898
-  h: 3265
 - file: Traditional Floating Fruit Markets in the Hill Tracts.jpg
   title: Traditional Floating Fruit Markets in the Hill Tracts
   author: Mohammad Shajahan
@@ -276,76 +544,6 @@ photos:
   featured: false
   w: 5229
   h: 3530
-- file: Traditional house paintings in a Koch tribal village.jpg
-  title: Traditional house paintings in a Koch tribal village
-  author: Nayeem01771031233
-  year: 2025
-  featured: false
-  w: 4259
-  h: 2839
-- file: Victory on the waves.jpg
-  title: Victory on the waves
-  author: Sohelchy07
-  year: 2025
-  featured: false
-  w: 5223
-  h: 3482
-- file: Art Market by Shilpakala Academy 2024 87.jpg
-  title: Art Market by Shilpakala Academy 2024
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 6000
-  h: 4000
-- file: Balloon seller at valentines day.jpg
-  title: Balloon seller at valentines day
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4000
-  h: 6000
-- file: Bamboo Hookah at khagrachori 03.jpg
-  title: Bamboo Hookah at khagrachori
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4000
-  h: 6000
-- file: Banana selling at Khagrachori.jpg
-  title: Banana selling at Khagrachori
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 6000
-  h: 4000
-- file: Bangladesh Railway train 05.jpg
-  title: Bangladesh Railway train
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 6000
-  h: 4000
-- file: Beggar at Dhaka 03.jpg
-  title: Beggar at Dhaka
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4000
-  h: 6000
-- file: Beggar at Holiday market.jpg
-  title: Beggar at Holiday market
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4000
-  h: 6000
-- file: Beggars at khilgaon 08.jpg
-  title: Beggars at khilgaon
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4000
-  h: 6000
 - file: Children playing in the rice mill.jpg
   title: Children playing in the rice mill
   author: Azimronnie
@@ -353,202 +551,6 @@ photos:
   featured: false
   w: 8192
   h: 5464
-- file: Clown at Mishti Mela 2024 2.jpg
-  title: Clown at Mishti Mela 2024
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4000
-  h: 6000
-- file: Clown at Mishti Mela 2024 4.jpg
-  title: Clown at Mishti Mela 2024
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4000
-  h: 6000
-- file: Colors of peace.jpg
-  title: Colors of peace
-  author: Mahinur11
-  year: 2024
-  featured: false
-  w: 3921
-  h: 2940
-- file: Craft fair and folk festival Bangladesh 2024 at Sonargaon museum 107.jpg
-  title: Craft fair and folk festival Bangladesh 2024 at Sonargaon museum
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4000
-  h: 6000
-- file: Craft fair and folk festival Bangladesh 2024 at Sonargaon museum 93.jpg
-  title: Craft fair and folk festival Bangladesh 2024 at Sonargaon museum
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 6000
-  h: 4000
-- file: Eid shopping at market 04.jpg
-  title: Eid shopping at market
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4000
-  h: 6000
-- file: Eid shopping at market 18.jpg
-  title: Eid shopping at market
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4000
-  h: 6000
-- file: Eid shopping at market 19.jpg
-  title: Eid shopping at market
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 6000
-  h: 4000
-- file: Eid shopping at market 80.jpg
-  title: Eid shopping at market
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 6000
-  h: 4000
-- file: Eid shopping at market 94.jpg
-  title: Eid shopping at market
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4000
-  h: 6000
-- file: Garo people at khagrachori 04.jpg
-  title: Garo people at khagrachori
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4553
-  h: 3931
-- file: Garo people at khagrachori 06.jpg
-  title: Garo people at khagrachori
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 6000
-  h: 4000
-- file: Garo people at khagrachori 08.jpg
-  title: Garo people at khagrachori
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 6000
-  h: 4000
-- file: Holiday Market at Motijheel,Dhaka 51.jpg
-  title: Holiday Market at Motijheel, Dhaka
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4000
-  h: 6000
-- file: Holiday Market at Motijheel,Dhaka 53.jpg
-  title: Holiday Market at Motijheel, Dhaka
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4000
-  h: 6000
-- file: Holiday Market at Motijheel,Dhaka 77.jpg
-  title: Holiday Market at Motijheel, Dhaka
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4000
-  h: 6000
-- file: Iftari selling at Dhaka 21.jpg
-  title: Iftari selling at Dhaka
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4000
-  h: 6000
-- file: Iftari selling at Dhaka 24.jpg
-  title: Iftari selling at Dhaka
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4814
-  h: 3367
-- file: Iftari selling at Khilgaon 47.jpg
-  title: Iftari selling at Khilgaon
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 6000
-  h: 4000
-- file: Labeo rohita at traditional holiday market.jpg
-  title: Labeo rohita at traditional holiday market
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 6000
-  h: 4000
-- file: Rickshaw puller at Khilgaon, dhaka 02.jpg
-  title: Rickshaw puller at Khilgaon, dhaka
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4000
-  h: 6000
-- file: Rickshaw puller at Khilgaon, dhaka 04.jpg
-  title: Rickshaw puller at Khilgaon, dhaka
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4000
-  h: 6000
-- file: Rickshaw puller at Khilgaon, dhaka 17.jpg
-  title: Rickshaw puller at Khilgaon, dhaka
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4000
-  h: 6000
-- file: Street seller selling pickles.jpg
-  title: Street seller selling pickles
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4000
-  h: 6000
-- file: Traditional indigenous materials at Parbatya Mela 2024 27.jpg
-  title: Traditional indigenous materials at Parbatya Mela 2024
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4000
-  h: 6000
-- file: Wood workers at Khilgaon, dhaka 05.jpg
-  title: Wood workers at Khilgaon, dhaka
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4000
-  h: 6000
-- file: Wood workers at Khilgaon, dhaka 24.jpg
-  title: Wood workers at Khilgaon, dhaka
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 6000
-  h: 4000
-- file: Worker at Dhaka 3.jpg
-  title: Worker at Dhaka
-  author: Wasiul Bahar
-  year: 2024
-  featured: false
-  w: 4000
-  h: 6000
 
 # Photos chosen by hand for the home hero slideshow. Not featured or quality
 # images; all CC BY-SA 4.0. Each appears once on the site.

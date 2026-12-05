@@ -1,6 +1,6 @@
 ---
 title: Licence
-description: Everything on the Wiki Loves Folklore Bangladesh website is licensed under CC BY-SA 4.0. Here is what you can do with it and how to credit it.
+description: Everything on the Wiki Loves Folklore Bangladesh website is licensed under CC BY-SA 4.0. Here is what you can do with it and how to credit the photos.
 ---
 
 *licence*
@@ -23,11 +23,7 @@ The text of this website is published under the [Creative Commons Attribution-Sh
 
 ## Crediting _photos_
 
-Every photo on this site comes from Wikimedia Commons, and its caption names the photographer. The file's page on Commons gives its author and licence, so check it before you reuse a photo. A credit can be as short as: "Photo: Pinu Rahman, CC BY-SA 4.0, via Wikimedia Commons."
-
-## Crediting this _site_
-
-"From Wiki Loves Folklore Bangladesh (wlfbd.korikath.org), CC BY-SA 4.0." Online, link the name to the page you used and the licence to its deed.
+Every photo on this site is shown straight from Wikimedia Commons, and its credit names the photographer. The file's page on Commons gives its author and licence, so check it before you reuse a photo. A credit can be as short as: "Photo: Pinu Rahman, CC BY-SA 4.0, via Wikimedia Commons."
 
 ## Logos and _brand_
 
