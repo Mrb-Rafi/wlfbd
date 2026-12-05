@@ -159,6 +159,16 @@ def render_action(b: dict) -> str:
 
 UPLOAD = "https://upload.wikimedia.org/wikipedia/commons/"
 
+# Every photo placed on the site, as (file, is_winner, page). Winning entries may
+# appear wherever prizes are shown; every other photo may appear only once on the
+# whole site and never repeat a winner. main() checks this after building.
+PLACED: list[tuple[str, bool, str]] = []
+PAGE = {"url": "/"}
+
+
+def place(file: str, winner: bool) -> None:
+    PLACED.append((file, winner, PAGE["url"]))
+
 
 def commons_img(file: str, width: int) -> str:
     """Direct URL on Wikimedia's media server: the original file (width 0) or a thumbnail."""
@@ -173,9 +183,10 @@ def commons_img(file: str, width: int) -> str:
     return f"{UPLOAD}thumb/{path}/{thumb}"
 
 
-def photo(item: dict, n: int, width: int = 960) -> str:
+def photo(item: dict, n: int, width: int = 960, winner: bool = False) -> str:
     """One photo in the brand style: black and white, with a solid colour shadow behind it."""
     file = item["file"]
+    place(file, winner)
     page = COMMONS + "File:" + quote(file.replace(" ", "_"))
     title = item.get("title") or Path(file).stem
     award = f'<span class="award">{html.escape(item["award"])}</span>' if item.get("award") else ""
@@ -198,6 +209,7 @@ MEDAL = {1: "gold", 2: "silver", 3: "bronze"}
 
 def world_item(m: dict, n: int, big: bool = False) -> str:
     """A prize-winning entry: medal ribbon, photo or video, credit."""
+    place(m["file"], True)
     page = commons_page(m["file"])
     medal = MEDAL.get(m.get("rank"), "honour")
     if m.get("video"):
@@ -272,6 +284,7 @@ def slider(ctx: dict) -> str:
     slides = []
     for n, m in enumerate(items):
         season = data["seasons"][m["year"]]
+        place(m["file"], True)
         page = commons_page(m["file"])
         if m.get("video"):
             media = (f'<video controls preload="none" poster="{commons_img(m["file"], 1280)}" '
@@ -305,8 +318,10 @@ def mosaic(ctx: dict, which: str) -> str:
         photos = [p for p in photos if p["featured"]]
     elif which == "quality":
         photos = [p for p in photos if not p["featured"]]
+    photos = [p for p in photos if p["file"] not in ctx["winner_files"]]  # winners are shown with their prizes
     figs = []
     for p in photos:
+        place(p["file"], False)
         page = commons_page(p["file"])
         h = round(500 * p["h"] / p["w"])
         badge = '<span class="mosaic-badge">Featured picture</span>' if p["featured"] else '<span class="mosaic-badge is-quality">Quality image</span>'
@@ -320,15 +335,17 @@ def mosaic(ctx: dict, which: str) -> str:
     return f'<div class="mosaic">{"".join(figs)}</div>'
 
 
-def gallery(items: list[dict]) -> str:
-    return f'<div class="gallery">{"".join(photo(it, n) for n, it in enumerate(items))}</div>'
+def gallery(items: list[dict], winner: bool = False) -> str:
+    return f'<div class="gallery">{"".join(photo(it, n, winner=winner) for n, it in enumerate(items))}</div>'
 
 
-def edition_cards(editions: list[dict]) -> str:
+def edition_cards(editions: list[dict], with_photos: bool = True) -> str:
     cards = []
     for n, e in enumerate(editions):
         fm = e["fm"]
-        cover = fm.get("hero_photo")
+        cover = fm.get("card_photo") if with_photos else None
+        if cover:
+            place(cover["file"], False)
         img = (
             f'<div class="photo shadow-{SHADOWS[n % len(SHADOWS)]}"><a class="photo-frame" href="{e["url"]}" tabindex="-1">'
             f'<img src="{commons_img(cover["file"], 960)}" alt="" loading="lazy" width="640" height="480"></a></div>'
@@ -395,6 +412,8 @@ def render_blocks(blocks: list[dict], ctx: dict) -> str:
             name = b["name"]
             if name == "editions":
                 out.append(edition_cards(ctx["editions"]))
+            elif name == "editions text":
+                out.append(edition_cards(ctx["editions"], with_photos=False))
             elif name == "world slider":
                 out.append(slider(ctx))
             elif name.startswith("mosaic"):
@@ -403,7 +422,7 @@ def render_blocks(blocks: list[dict], ctx: dict) -> str:
                 out.append(world(ctx, name.split(None, 1)[1] if " " in name else "all"))
             elif name.startswith("gallery"):
                 key = name.split(None, 1)[1] if " " in name else "gallery"
-                out.append(gallery(ctx["fm"].get(key) or []))
+                out.append(gallery(ctx["fm"].get(key) or [], winner=(key == "winners")))
         i += 1
     return "\n".join(out)
 
@@ -426,7 +445,7 @@ HERO_SECONDS = 5
 
 def hero_slideshow(files: list[str], ctx: dict) -> str:
     """Auto-playing crossfade of colourful entries, in pure CSS. Each slide credits its author."""
-    by_file = {p["file"]: p for p in ctx["gallery"]["photos"]}
+    by_file = {p["file"]: p for p in ctx["gallery"]["photos"] + ctx["gallery"].get("more", [])}
     n = len(files)
     total = n * HERO_SECONDS
     show = 100 / n                 # share of the cycle each slide is on screen
@@ -439,6 +458,7 @@ def hero_slideshow(files: list[str], ctx: dict) -> str:
     slides = []
     for k, f in enumerate(files):
         p = by_file[f]
+        place(f, False)
         page = commons_page(f)
         delay = k * HERO_SECONDS - 1.2   # the first slide is already showing when the page opens
         slides.append(
@@ -529,6 +549,20 @@ def nav_html(url: str) -> str:
     return "".join(items)
 
 
+def check_repeats(winner_files: set[str]) -> None:
+    """Stop the build if a non-winning photo is used twice, or repeats a winner."""
+    from collections import defaultdict
+    where: dict[str, list[str]] = defaultdict(list)
+    for file, winner, url in PLACED:
+        if not winner:
+            where[file].append(url)
+    problems = [f"  {f}: {', '.join(urls)}" + (" (also a winner)" if f in winner_files else "")
+                for f, urls in where.items() if len(urls) > 1 or f in winner_files]
+    if problems:
+        raise SystemExit("Photos used more than once:\n" + "\n".join(problems))
+    print(f"photos: {len(where)} non-winning photos, each used once")
+
+
 def main() -> None:
     template = TEMPLATE.read_text(encoding="utf-8")
     pages = []
@@ -540,9 +574,11 @@ def main() -> None:
     world_data = yaml.safe_load((ROOT / "data" / "world.yml").read_text(encoding="utf-8"))
     gallery_data = yaml.safe_load((ROOT / "data" / "gallery.yml").read_text(encoding="utf-8"))
     editions = sorted((p for p in pages if p["fm"].get("year")), key=lambda p: -int(p["fm"]["year"]))
+    winner_files = {m["file"] for m in world_data["media"]} | {w["file"] for p in pages for w in p["fm"].get("winners", [])}
     for p in pages:
         fm = p["fm"]
-        ctx = {"editions": editions, "fm": fm, "world": world_data, "gallery": gallery_data}
+        PAGE["url"] = p["url"]
+        ctx = {"editions": editions, "fm": fm, "world": world_data, "gallery": gallery_data, "winner_files": winner_files}
         title = fm["title"] if p["url"] == "/" else f'{fm["title"]} · Wiki Loves Folklore Bangladesh'
         page = (
             template.replace("{{title}}", html.escape(title))
@@ -557,6 +593,7 @@ def main() -> None:
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page, encoding="utf-8", newline="\n")
         print("wrote", dest.relative_to(ROOT))
+    check_repeats(winner_files)
     urls = "".join(f"<url><loc>{SITE_URL}{p['url']}</loc></url>" for p in pages)
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n',

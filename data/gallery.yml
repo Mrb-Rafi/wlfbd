@@ -549,3 +549,73 @@ photos:
   featured: false
   w: 4000
   h: 6000
+
+# Photos chosen by hand for the home hero slideshow. Not featured or quality
+# images; all CC BY-SA 4.0. Each appears once on the site.
+more:
+- file: "Rhythms of Devotion, Rakher Upobash Gathering.jpg"
+  title: "Rhythms of devotion at Rakher Upobash"
+  author: "Ehsanul Siddiq Aranya"
+  year: 2024
+  w: 2739
+  h: 1877
+- file: "Awaiting Prayer, Gathering for Khutbah and Namaz.jpg"
+  title: "Gathering for the khutbah and namaz"
+  author: "Ehsanul Siddiq Aranya"
+  year: 2024
+  w: 2699
+  h: 1872
+- file: "Cultural Harmony in Motion.jpg"
+  title: "Cultural harmony in motion"
+  author: "Ehsanul Siddiq Aranya"
+  year: 2024
+  w: 3075
+  h: 1563
+- file: "Rakher Upobas,Barodi 157.jpg"
+  title: "Rakher Upobas in Barodi"
+  author: "Frameofashik"
+  year: 2025
+  w: 6000
+  h: 4000
+- file: "Girls in Bangladesh.jpg"
+  title: "Girls in Bangladesh"
+  author: "Miiwii23"
+  year: 2024
+  w: 4762
+  h: 3169
+- file: "A saint blows his horn.jpg"
+  title: "A saint blows his horn"
+  author: "Shohrab Hossain Titu"
+  year: 2024
+  w: 6000
+  h: 4000
+- file: "Riding horse for leaving.jpg"
+  title: "Horses on the char"
+  author: "Alfamotionreja"
+  year: 2024
+  w: 5991
+  h: 4000
+- file: "Artisans are busy making Durga Idols.jpg"
+  title: "Artisans making Durga idols"
+  author: "Shohrab Hossain Titu"
+  year: 2024
+  w: 5790
+  h: 3860
+- file: "A Baul Singer’s Journey.jpg"
+  title: "A Baul singer’s journey"
+  author: "Shadat chittu"
+  year: 2024
+  w: 4000
+  h: 2250
+- file: "01 MD HASANUR RAHMAN MARUF.jpg"
+  title: "Crafted tradition, Panchagarh"
+  author: "Abirmaruf"
+  year: 2024
+  w: 5472
+  h: 3648
+- file: "Dried padma river.jpg"
+  title: "Walking the dry Padma"
+  author: "Tasif12"
+  year: 2024
+  w: 4568
+  h: 3095

@@ -2,3 +2,4 @@ brand/
 *.zip
 .claude/
 __pycache__/
+_picker/

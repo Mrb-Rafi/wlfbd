@@ -1,26 +1,20 @@
 ---
 title: Gallery
-description: Featured pictures and quality images on Wikimedia Commons from Wiki Loves Folklore Bangladesh, 2024 to 2026.
+description: Quality images on Wikimedia Commons from Wiki Loves Folklore Bangladesh, 2024 to 2026, reviewed by Commons volunteers for technical excellence.
 ---
 
 *gallery*
 
-# The _finest_ entries
+# Quality _images_
 
-Of the 42,839 files shared in our three editions, 78 have been recognised by the Wikimedia Commons community: 9 as Featured pictures and 69 as Quality images.
+Of the 42,839 files shared in our three editions, 78 have been recognised by the Wikimedia Commons community: 9 as Featured pictures and 69 as Quality images. Quality images are reviewed by Commons volunteers for sharpness, exposure, composition and a clear description.
 
 [[Browse all files on Commons]](https://commons.wikimedia.org/wiki/Category:Wiki_Loves_Folklore_in_Bangladesh)
-[see the prize winners →](/winners/)
+[see the featured pictures →](/#featured-pictures)
 
-## Featured _pictures_ {.navy}
+## The _collection_
 
-Featured pictures are chosen by community vote as some of the finest images on Wikimedia Commons, for their quality, composition and value.
-
-::mosaic featured
-
-## Quality _images_
-
-Quality images are reviewed by Commons volunteers for technical excellence: sharpness, exposure, composition and a clear description.
+Each photo appears once on this site. The featured pictures are on the [home page](/#featured-pictures), and quality images that also won prizes are on the [Winners page](/winners/).
 
 ::mosaic quality
 

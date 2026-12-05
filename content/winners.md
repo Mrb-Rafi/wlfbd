@@ -12,13 +12,7 @@ Every entry in Wiki Loves Folklore Bangladesh also competes in the international
 [[How to take part]](/participate/)
 [national winners 2025 →](/editions/2025/#the-winners)
 
-## Top _honours_ {.navy}
-
-::world slider
-
-::world people
-
-## Every _prize_
+## Every _prize_ {.navy}
 
 All the international and regional prizes won by entries from Bangladesh, newest first, with the size of the field each year.
 

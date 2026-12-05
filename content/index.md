@@ -4,14 +4,17 @@ description: Wiki Loves Folklore Bangladesh is the national edition of the inter
 hero: home
 # Hero slideshow: files from data/gallery.yml, shown in this order.
 hero_slides:
-  - Colors of Bishwa Ijtema.jpg
-  - Color of Friendship.jpg
-  - A Koch woman.jpg
-  - Havesting red chilies 32.jpg
-  - 05 Laal Kach Festival In Bangladesh Kazi Salahuddin Razu.jpg
-  - Woman sewing handfans.jpg
-  - Traditional floating fruits market 01.jpg
-  - Traditional floating vegetable garden 34.jpg
+  - "Rhythms of Devotion, Rakher Upobash Gathering.jpg"
+  - "Awaiting Prayer, Gathering for Khutbah and Namaz.jpg"
+  - "Cultural Harmony in Motion.jpg"
+  - "Rakher Upobas,Barodi 157.jpg"
+  - "Girls in Bangladesh.jpg"
+  - "A saint blows his horn.jpg"
+  - "Riding horse for leaving.jpg"
+  - "Artisans are busy making Durga Idols.jpg"
+  - "A Baul Singer’s Journey.jpg"
+  - "01 MD HASANUR RAHMAN MARUF.jpg"
+  - "Dried padma river.jpg"
 ---
 
 # Share the folklore of _Bangladesh_
@@ -42,12 +45,11 @@ Every entry from Bangladesh also competes in the international contest: against 
 
 ## Featured _pictures_
 
-Nine photos from our editions are Featured pictures on Wikimedia Commons, chosen by the Commons community as some of the finest images on the site.
+Nine photos from our editions are Featured pictures on Wikimedia Commons, chosen by community vote as some of the finest images on the site. One of them, *Colors of Bishwa Ijtema*, is among the [2025 national winners](/editions/2025/#the-winners).
 
 ::mosaic featured
 
-[[Open the gallery]](/gallery/)
-[see all 78 featured and quality images →](/gallery/)
+[[See the quality images]](/gallery/)
 
 ## What we _collect_
 
@@ -79,7 +81,7 @@ Drying rice, mending nets, river crossings and the routines that make a place wh
 
 ## Our _editions_
 
-::editions
+::editions text
 
 ## Free for _everyone_ {.navy}
 
