@@ -1,0 +1,365 @@
+"""Build the Wiki Loves Folklore Bangladesh website from content/*.md.
+
+Usage (from the repository root):
+    python tools/build.py
+
+Writes index.html, one folder per page, sitemap.xml and robots.txt at the
+repository root, ready for GitHub Pages. See content/README.md for the
+Markdown conventions this script understands.
+"""
+from __future__ import annotations
+
+import html
+import re
+from pathlib import Path
+from urllib.parse import quote
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+CONTENT = ROOT / "content"
+TEMPLATE = ROOT / "templates" / "base.html"
+SITE_URL = "https://wlfbd.korikath.org"
+LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
+COMMONS = "https://commons.wikimedia.org/wiki/"
+ASSET_VERSION = "1"
+
+NAV = [("Home", "/"), ("Take part", "/participate/"), ("Editions", "/editions/"), ("Licence", "/licence/")]
+STAT_RE = re.compile(r"^\*\*([~\d][^*]*)\*\*\s*(.*)$")
+SHADOWS = ["green", "red", "blue", "yellow", "coral", "navy"]
+
+
+# ---------- inline ----------
+
+def inline(text: str, heading: bool = False) -> str:
+    """Escape text and render links, bold, italics and (in headings) the red keyword."""
+    links: list[str] = []
+
+    def keep_link(m: re.Match) -> str:
+        label, url = m.group(1), m.group(2)
+        ext = url.startswith("http")
+        attrs = f' href="{html.escape(url)}"' + (' rel="noopener"' if ext else "")
+        links.append(f"<a{attrs}>{inline(label)}</a>")
+        return f"\x00{len(links) - 1}\x00"
+
+    text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", keep_link, text)
+    text = html.escape(text, quote=False)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    if heading:
+        text = re.sub(r"_(.+?)_", r'<span class="kw">\1</span>', text)
+    text = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", text)
+    return re.sub(r"\x00(\d+)\x00", lambda m: links[int(m.group(1))], text)
+
+
+# ---------- blocks ----------
+
+def parse_blocks(md: str) -> list[dict]:
+    md = re.sub(r"<!--.*?-->", "", md, flags=re.S)
+    lines = md.splitlines()
+    blocks: list[dict] = []
+    i = 0
+    while i < len(lines):
+        line = lines[i].rstrip()
+        if not line.strip():
+            i += 1
+            continue
+        if m := re.match(r"^(#{1,3})\s+(.*?)(?:\s+\{\.([\w-]+)\})?$", line):
+            blocks.append({"t": f"h{len(m.group(1))}", "text": m.group(2), "cls": m.group(3)})
+            i += 1
+        elif line.startswith("::"):
+            blocks.append({"t": "directive", "name": line[2:].strip()})
+            i += 1
+        elif line.startswith(">"):
+            buf = []
+            while i < len(lines) and lines[i].startswith(">"):
+                buf.append(lines[i].lstrip("> ").strip())
+                i += 1
+            text = re.sub(r"^\*\*Callout:\*\*\s*", "", " ".join(buf))
+            blocks.append({"t": "callout", "text": text})
+        elif line.startswith("|"):
+            rows = []
+            while i < len(lines) and lines[i].startswith("|"):
+                cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+                if not all(re.fullmatch(r":?-*:?", c) for c in cells):
+                    rows.append(cells)
+                i += 1
+            blocks.append({"t": "table", "rows": [r for r in rows if any(r)]})
+        elif re.match(r"^([-*]|\d+\.)\s+", line):
+            ordered = bool(re.match(r"^\d+\.", line))
+            items = []
+            while i < len(lines) and re.match(r"^([-*]|\d+\.)\s+", lines[i]):
+                items.append(re.sub(r"^([-*]|\d+\.)\s+", "", lines[i]).strip())
+                i += 1
+            blocks.append({"t": "olist" if ordered else "list", "items": items})
+        else:
+            buf = []
+            while i < len(lines) and lines[i].strip() and not re.match(r"^(#|>|\||[-*]\s|\d+\.\s|::)", lines[i]):
+                buf.append(lines[i].strip())
+                i += 1
+            blocks.extend(split_actions(buf))
+    return blocks
+
+
+def split_actions(buf: list[str]) -> list[dict]:
+    """Lines that are only a [[button]](url) or a [text link →](url) become actions."""
+    out: list[dict] = []
+    para: list[str] = []
+    for ln in buf:
+        b = re.fullmatch(r"\[\[(.+?)\]\]\((\S+?)\)", ln)
+        s = re.fullmatch(r"\[(.+?)\s*→\]\((\S+?)\)", ln)
+        if b or s:
+            if para:
+                out.append({"t": "p", "text": " ".join(para)})
+                para = []
+            out.append({"t": "action", "kind": "button" if b else "link", "text": (b or s).group(1), "url": (b or s).group(2)})
+        else:
+            para.append(ln)
+    if para:
+        out.append({"t": "p", "text": " ".join(para)})
+    return out
+
+
+# ---------- rendering ----------
+
+def is_eyebrow(b: dict) -> bool:
+    """An eyebrow is a short, lowercase, italic-only line just before a heading."""
+    return b["t"] == "p" and bool(re.fullmatch(r"\*[a-z0-9][^*]*\*", b["text"]))
+
+
+def slug(text: str) -> str:
+    plain = re.sub(r"[_*]", "", text).lower()
+    return re.sub(r"[^a-z0-9]+", "-", plain).strip("-")
+
+
+def heading(level: int, text: str) -> str:
+    anchor = f' id="{slug(text)}"' if level == 2 else ""
+    return f"<h{level}{anchor}>{inline(text, heading=True)}</h{level}>"
+
+
+def stat_items(pairs: list[tuple[str, str]]) -> str:
+    items = "".join(f'<div class="stat"><dt>{html.escape(n)}</dt><dd>{inline(label)}</dd></div>' for n, label in pairs)
+    return f'<dl class="stats">{items}</dl>'
+
+
+def render_action(b: dict) -> str:
+    url = html.escape(b["url"])
+    ext = ' rel="noopener"' if b["url"].startswith("http") else ""
+    if b["kind"] == "button":
+        return f'<a class="btn" href="{url}"{ext}>{inline(b["text"])}</a>'
+    return f'<a class="text-link" href="{url}"{ext}>{inline(b["text"])} <span aria-hidden="true">→</span></a>'
+
+
+def commons_img(file: str, width: int) -> str:
+    return f"{COMMONS}Special:FilePath/{quote(file.replace(' ', '_'))}?width={width}"
+
+
+def photo(item: dict, n: int, width: int = 960) -> str:
+    """One photo in the brand style: black and white, with a solid colour shadow behind it."""
+    file = item["file"]
+    page = COMMONS + "File:" + quote(file.replace(" ", "_"))
+    title = item.get("title") or Path(file).stem
+    award = f'<span class="award">{html.escape(item["award"])}</span>' if item.get("award") else ""
+    return (
+        f'<figure class="photo shadow-{SHADOWS[n % len(SHADOWS)]}">'
+        f'<a class="photo-frame" href="{page}" rel="noopener">'
+        f'<img src="{commons_img(file, width)}" alt="{html.escape(item.get("alt", title))}" loading="lazy" width="{width}" height="{width * 3 // 4}"></a>'
+        f'<figcaption>{award}<span class="photo-title">{html.escape(title)}</span>'
+        f'<span class="credit">Photo: {html.escape(item["author"])}, '
+        f'<a href="{page}" rel="noopener">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>'
+    )
+
+
+def gallery(items: list[dict]) -> str:
+    return f'<div class="gallery">{"".join(photo(it, n) for n, it in enumerate(items))}</div>'
+
+
+def edition_cards(editions: list[dict]) -> str:
+    cards = []
+    for n, e in enumerate(editions):
+        fm = e["fm"]
+        cover = fm.get("hero_photo")
+        img = (
+            f'<div class="photo shadow-{SHADOWS[n % len(SHADOWS)]}"><a class="photo-frame" href="{e["url"]}" tabindex="-1">'
+            f'<img src="{commons_img(cover["file"], 960)}" alt="" loading="lazy" width="640" height="480"></a></div>'
+            if cover else ""
+        )
+        cards.append(
+            f'<article class="edition-card">{img}'
+            f'<p class="edition-year">{html.escape(str(fm["year"]))}</p>'
+            f'<h3><a href="{e["url"]}">{html.escape(fm.get("card_title", fm["title"]))}</a></h3>'
+            f'<p>{inline(fm.get("summary", ""))}</p>'
+            f'<p class="edition-files"><strong>{html.escape(str(fm.get("files", "")))}</strong> files shared</p>'
+            f'<a class="text-link" href="{e["url"]}">more about {fm["year"]} <span aria-hidden="true">→</span></a>'
+            "</article>"
+        )
+    return f'<div class="edition-grid">{"".join(cards)}</div>'
+
+
+def render_blocks(blocks: list[dict], ctx: dict) -> str:
+    out: list[str] = []
+    i = 0
+    while i < len(blocks):
+        b = blocks[i]
+        t = b["t"]
+        nxt = blocks[i + 1]["t"] if i + 1 < len(blocks) else None
+        if t == "p" and re.fullmatch(r"\*[^*]+\*", b["text"]):
+            prev = blocks[i - 1]["t"] if i > 0 else None
+            if nxt in ("h1", "h2", "h3") and prev not in ("h1", "h2", "h3") and is_eyebrow(b):
+                out.append(f'<p class="eyebrow">{html.escape(b["text"].strip("*"))}</p>')
+            else:
+                out.append(f'<p class="note">{inline(b["text"].strip("*"))}</p>')
+        elif t == "p":
+            out.append(f"<p>{inline(b['text'])}</p>")
+        elif t in ("h1", "h2", "h3"):
+            out.append(heading(int(t[1]), b["text"]))
+        elif t == "action":
+            group = []
+            while i < len(blocks) and blocks[i]["t"] == "action":
+                group.append(render_action(blocks[i]))
+                i += 1
+            out.append(f'<div class="actions">{"".join(group)}</div>')
+            continue
+        elif t == "callout":
+            out.append(f'<p class="callout">{inline(b["text"])}</p>')
+        elif t == "table":
+            rows = b["rows"]
+            if rows and all(len(r) == 2 and STAT_RE.match(r[0] + " ") for r in rows):
+                out.append(stat_items([(STAT_RE.match(r[0]).group(1), r[1]) for r in rows]))
+            else:
+                head, *body = rows
+                th = "".join(f'<th scope="col">{inline(c)}</th>' for c in head)
+                tb = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in body)
+                out.append(f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table></div>')
+        elif t == "list":
+            items = b["items"]
+            if all(STAT_RE.match(it) for it in items):
+                out.append(stat_items([STAT_RE.match(it).groups() for it in items]))
+            else:
+                out.append("<ul>" + "".join(f"<li>{inline(it)}</li>" for it in items) + "</ul>")
+        elif t == "olist":
+            out.append('<ol class="steps">' + "".join(f"<li>{inline(it)}</li>" for it in b["items"]) + "</ol>")
+        elif t == "directive":
+            name = b["name"]
+            if name == "editions":
+                out.append(edition_cards(ctx["editions"]))
+            elif name.startswith("gallery"):
+                key = name.split(None, 1)[1] if " " in name else "gallery"
+                out.append(gallery(ctx["fm"].get(key) or []))
+        i += 1
+    return "\n".join(out)
+
+
+def render_section_body(blocks: list[dict], ctx: dict) -> str:
+    """Inside a section, two or more h3 groups become a grid of cards."""
+    h3s = [k for k, b in enumerate(blocks) if b["t"] == "h3"]
+    if len(h3s) < 2:
+        return render_blocks(blocks, ctx)
+    head = render_blocks(blocks[: h3s[0]], ctx)
+    cards = []
+    for n, start in enumerate(h3s):
+        end = h3s[n + 1] if n + 1 < len(h3s) else len(blocks)
+        cards.append(f'<article class="card">{heading(3, blocks[start]["text"])}{render_blocks(blocks[start + 1:end], ctx)}</article>')
+    return f'{head}<div class="card-grid">{"".join(cards)}</div>'
+
+
+def hero_art(fm: dict) -> str:
+    if fm.get("hero") == "home":
+        return '<img class="hero-logo" src="/assets/img/logo/WLFBD_Logo_03.svg" alt="Wiki Loves Folklore Bangladesh" width="480" height="243">'
+    if fm.get("hero_photo"):
+        return photo(fm["hero_photo"], 0)
+    return ""
+
+
+def render_page(fm: dict, md: str, ctx: dict) -> str:
+    blocks = parse_blocks(md)
+    first_h2 = next((k for k, b in enumerate(blocks) if b["t"] == "h2"), len(blocks))
+    hero_blocks, rest = blocks[:first_h2], blocks[first_h2:]
+    art = hero_art(fm)
+    kind = " hero-home" if fm.get("hero") == "home" else ""
+    grid = " hero-grid" if art else ""
+    parts = [
+        f'<section class="hero{kind}"><div class="container{grid}">'
+        f'<div class="hero-text">{render_blocks(hero_blocks, ctx)}</div>'
+        + (f'<div class="hero-art">{art}</div>' if art else "")
+        + "</div></section>"
+    ]
+    sections: list[list[dict]] = []
+    for b in rest:
+        if b["t"] == "h2" or not sections:
+            if sections and sections[-1] and is_eyebrow(sections[-1][-1]):
+                sections.append([sections[-1].pop(), b])
+            else:
+                sections.append([b])
+        else:
+            sections[-1].append(b)
+    for sec in sections:
+        h2 = next((b for b in sec if b["t"] == "h2"), None)
+        cls = f" section-{h2['cls']}" if h2 and h2.get("cls") else ""
+        parts.append(f'<section class="section{cls}"><div class="container">{render_section_body(sec, ctx)}</div></section>')
+    return "\n".join(parts)
+
+
+# ---------- site ----------
+
+def read(path: Path) -> tuple[dict, str]:
+    text = path.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, flags=re.S)
+    return (yaml.safe_load(m.group(1)) or {}, m.group(2)) if m else ({}, text)
+
+
+def url_for(path: Path) -> str:
+    rel = path.relative_to(CONTENT).with_suffix("")
+    parts = [p for p in rel.parts if p != "index"]
+    return "/" + "".join(f"{p}/" for p in parts)
+
+
+def out_path(url: str) -> Path:
+    return ROOT / url.strip("/") / "index.html" if url != "/" else ROOT / "index.html"
+
+
+def nav_html(url: str) -> str:
+    items = []
+    for label, href in NAV:
+        current = url == href or (href != "/" and url.startswith(href))
+        aria = ' aria-current="page"' if current else ""
+        items.append(f'<li><a href="{href}"{aria}>{label}</a></li>')
+    return "".join(items)
+
+
+def main() -> None:
+    template = TEMPLATE.read_text(encoding="utf-8")
+    pages = []
+    for path in sorted(CONTENT.rglob("*.md")):
+        if path.name == "README.md":
+            continue
+        fm, md = read(path)
+        pages.append({"path": path, "fm": fm, "md": md, "url": url_for(path)})
+    editions = sorted((p for p in pages if p["fm"].get("year")), key=lambda p: -int(p["fm"]["year"]))
+    for p in pages:
+        fm = p["fm"]
+        ctx = {"editions": editions, "fm": fm}
+        title = fm["title"] if p["url"] == "/" else f'{fm["title"]} · Wiki Loves Folklore Bangladesh'
+        page = (
+            template.replace("{{title}}", html.escape(title))
+            .replace("{{description}}", html.escape(fm.get("description", "")))
+            .replace("{{canonical}}", SITE_URL + p["url"])
+            .replace("{{licence}}", LICENCE_URL)
+            .replace("{{v}}", ASSET_VERSION)
+            .replace("{{nav}}", nav_html(p["url"]))
+            .replace("{{body}}", render_page(fm, p["md"], ctx))
+        )
+        dest = out_path(p["url"])
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(page, encoding="utf-8", newline="\n")
+        print("wrote", dest.relative_to(ROOT))
+    urls = "".join(f"<url><loc>{SITE_URL}{p['url']}</loc></url>" for p in pages)
+    (ROOT / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n',
+        encoding="utf-8",
+    )
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+    print("wrote sitemap.xml, robots.txt")
+
+
+if __name__ == "__main__":
+    main()
