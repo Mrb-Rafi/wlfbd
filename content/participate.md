@@ -7,7 +7,7 @@ description: How to enter Wiki Loves Folklore Bangladesh. Take photos, videos or
 
 # How to _take part_
 
-Anyone can enter, with a camera or a phone. Take photos, videos or audio recordings of folk culture in Bangladesh, then upload them to Wikimedia Commons between 1 February and 31 March. You can upload as many files as you like.
+Anyone can enter, with a camera or a phone. Take photos, videos or audio recordings of folk culture in Bangladesh, then upload them to Wikimedia Commons between 1 February and 31 March. You can upload as many files as you like, and every entry also competes against photographers from more than 120 countries in the international contest.
 
 [[Open the upload page]](https://commons.wikimedia.org/w/index.php?title=Special:UploadWizard&campaign=wlf_bd_2026)
 [read the 2025 handbook →](https://commons.wikimedia.org/wiki/File:Wlfbd25_guide.pdf)

@@ -5,6 +5,14 @@
 # rank: 1 gold, 2 silver, 3 bronze; 0 for a listed prize with no rank.
 # featured: true shows the entry in the big spotlight on the home page.
 
+# Countries: country categories under "Images from Wiki Loves Folklore <year>
+# by country" with at least one file, counting the UK once and leaving out
+# "an unknown country" and regions. Entries: files in those categories.
+seasons:
+  2024: {countries: 136, entries: 41137, bangladesh: 5805, rank: 2}
+  2025: {countries: 137, entries: 86008, bangladesh: 15881, rank: 2}
+  2026: {countries: 124, entries: 98180, bangladesh: 20549, rank: 2}
+
 media:
   - year: 2024
     file: Children playing in the rice mill.jpg

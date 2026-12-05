@@ -9,6 +9,7 @@ Markdown conventions this script understands.
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import re
 from pathlib import Path
@@ -22,9 +23,9 @@ TEMPLATE = ROOT / "templates" / "base.html"
 SITE_URL = "https://wlfbd.korikath.org"
 LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 COMMONS = "https://commons.wikimedia.org/wiki/"
-ASSET_VERSION = "3"
+ASSET_VERSION = "6"
 
-NAV = [("Home", "/"), ("Winners", "/winners/"), ("Take part", "/participate/"), ("Editions", "/editions/"), ("Licence", "/licence/")]
+NAV = [("Home", "/"), ("Winners", "/winners/"), ("Gallery", "/gallery/"), ("Take part", "/participate/"), ("Editions", "/editions/"), ("Licence", "/licence/")]
 STAT_RE = re.compile(r"^\*\*([~\d][^*]*)\*\*\s*(.*)$")
 SHADOWS = ["green", "red", "blue", "yellow", "coral", "navy"]
 
@@ -156,8 +157,20 @@ def render_action(b: dict) -> str:
     return f'<a class="text-link" href="{url}"{ext}>{inline(b["text"])} <span aria-hidden="true">→</span></a>'
 
 
+UPLOAD = "https://upload.wikimedia.org/wikipedia/commons/"
+
+
 def commons_img(file: str, width: int) -> str:
-    return f"{COMMONS}Special:FilePath/{quote(file.replace(' ', '_'))}?width={width}"
+    """Direct URL on Wikimedia's media server: the original file (width 0) or a thumbnail."""
+    name = file.replace(" ", "_")
+    h = hashlib.md5(name.encode("utf-8")).hexdigest()
+    path = f"{h[0]}/{h[:2]}/{quote(name)}"
+    if not width:
+        return UPLOAD + path
+    thumb = f"{width}px-{quote(name)}" + (".jpg" if name.lower().endswith((".webm", ".ogv")) else "")
+    if name.lower().endswith((".webm", ".ogv")):
+        thumb = f"{width}px--{quote(name)}.jpg"
+    return f"{UPLOAD}thumb/{path}/{thumb}"
 
 
 def photo(item: dict, n: int, width: int = 960) -> str:
@@ -190,7 +203,7 @@ def world_item(m: dict, n: int, big: bool = False) -> str:
     if m.get("video"):
         media = (
             f'<div class="photo-frame video-frame"><video controls preload="none" '
-            f'poster="{commons_img(m["file"], 1280 if big else 960)}" src="{commons_img(m["file"], 0).split("?")[0]}">'
+            f'poster="{commons_img(m["file"], 1280 if big else 960)}" src="{commons_img(m["file"], 0)}">'
             f'<a href="{page}">Watch {html.escape(m["title"])} on Commons</a></video></div>'
         )
     else:
@@ -245,8 +258,66 @@ def world(ctx: dict, arg: str) -> str:
                 f'<li class="honour"><span class="honour-year">{p["year"]}</span><strong>{html.escape(p["award"])}</strong>'
                 f'<a href="{COMMONS}User:{quote(p["user"].replace(" ", "_"))}" rel="noopener">{html.escape(p["user"])}</a>'
                 f'<span>{html.escape(p["detail"])}</span></li>' for p in people) + "</ul>"
-        return (f'<h3 class="world-year">{year}</h3>' if titled else "") + body
+        season = data["seasons"][year]
+        context = (f'<p class="world-context">Against {season["entries"]:,} entries from {season["countries"]} countries. '
+                   f'Bangladesh shared {season["bangladesh"]:,} of them, the 2nd most of any country.</p>')
+        return (f'<h3 class="world-year">{year}</h3>{context}' if titled else "") + body
     return f'<div class="world-grid">{"".join(world_item(m, k) for k, m in enumerate(items))}</div>'
+
+
+def slider(ctx: dict) -> str:
+    """Every international and regional prize, one slide each, featured first."""
+    data = ctx["world"]
+    items = sorted(data["media"], key=lambda m: not m.get("featured"))  # stable: keeps the order in world.yml
+    slides = []
+    for n, m in enumerate(items):
+        season = data["seasons"][m["year"]]
+        page = commons_page(m["file"])
+        if m.get("video"):
+            media = (f'<video controls preload="none" poster="{commons_img(m["file"], 1280)}" '
+                     f'src="{commons_img(m["file"], 0)}"><a href="{page}">Watch on Commons</a></video>')
+        else:
+            media = (f'<a href="{page}" rel="noopener" tabindex="-1"><img src="{commons_img(m["file"], 1280)}" '
+                     f'alt="{html.escape(m["title"])}" loading="{"eager" if n == 0 else "lazy"}" width="1280" height="853"></a>')
+        slides.append(
+            f'<figure class="slide medal-{MEDAL.get(m.get("rank"), "honour")}" id="prize-{n + 1}" aria-roledescription="slide" aria-label="{n + 1} of {len(items)}">'
+            f'<div class="slide-media shadow-{SHADOWS[n % len(SHADOWS)]}">{media}</div>'
+            f'<figcaption class="slide-info"><p class="ribbon"><span class="ribbon-year">{m["year"]}</span>{html.escape(m["award"])}</p>'
+            f'<p class="slide-title">{html.escape(m["title"])}</p>'
+            f'<p class="slide-context">Chosen from {season["entries"]:,} entries from {season["countries"]} countries.</p>'
+            f'<p class="credit">{"Video" if m.get("video") else "Photo"}: {html.escape(m["author"])}, '
+            f'<a href="{page}" rel="noopener">CC BY-SA 4.0</a>, via Wikimedia Commons</p></figcaption></figure>'
+        )
+    dots = "".join(f'<a href="#prize-{k + 1}" class="dot" aria-label="Prize {k + 1}"></a>' for k in range(len(items)))
+    return (
+        '<div class="slider" data-slider><div class="slides" tabindex="0" aria-label="International and regional prizes won from Bangladesh">'
+        + "".join(slides)
+        + '</div><div class="slider-nav"><button type="button" class="slider-btn" data-prev aria-label="Previous prize">←</button>'
+        f'<div class="dots">{dots}</div>'
+        '<button type="button" class="slider-btn" data-next aria-label="Next prize">→</button></div></div>'
+    )
+
+
+def mosaic(ctx: dict, which: str) -> str:
+    """Featured pictures and quality images from Commons, in full colour."""
+    photos = ctx["gallery"]["photos"]
+    if which == "featured":
+        photos = [p for p in photos if p["featured"]]
+    elif which == "quality":
+        photos = [p for p in photos if not p["featured"]]
+    figs = []
+    for p in photos:
+        page = commons_page(p["file"])
+        h = round(500 * p["h"] / p["w"])
+        badge = '<span class="mosaic-badge">Featured picture</span>' if p["featured"] else '<span class="mosaic-badge is-quality">Quality image</span>'
+        figs.append(
+            f'<figure class="mosaic-item"><a href="{page}" rel="noopener">'
+            f'<img src="{commons_img(p["file"], 500)}" srcset="{commons_img(p["file"], 500)} 500w, {commons_img(p["file"], 960)} 960w" '
+            f'sizes="(max-width: 600px) 100vw, 33vw" alt="{html.escape(p["title"])}" loading="lazy" width="500" height="{h}"></a>'
+            f'<figcaption>{badge}<span class="photo-title">{html.escape(p["title"])}</span>'
+            f'<span class="credit">{html.escape(p["author"])}, {p["year"]} · <a href="{page}" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>'
+        )
+    return f'<div class="mosaic">{"".join(figs)}</div>'
 
 
 def gallery(items: list[dict]) -> str:
@@ -324,6 +395,10 @@ def render_blocks(blocks: list[dict], ctx: dict) -> str:
             name = b["name"]
             if name == "editions":
                 out.append(edition_cards(ctx["editions"]))
+            elif name == "world slider":
+                out.append(slider(ctx))
+            elif name.startswith("mosaic"):
+                out.append(mosaic(ctx, name.split(None, 1)[1] if " " in name else "all"))
             elif name.startswith("world"):
                 out.append(world(ctx, name.split(None, 1)[1] if " " in name else "all"))
             elif name.startswith("gallery"):
@@ -354,8 +429,19 @@ def hero_art(fm: dict) -> str:
     return ""
 
 
+def fill(md: str, ctx: dict) -> str:
+    """Replace {{countries 2025}}, {{entries 2025}} and {{bangladesh 2025}} with figures from data/world.yml."""
+    seasons = ctx["world"]["seasons"]
+
+    def figure(m: re.Match) -> str:
+        key, year = m.group(1), int(m.group(2))
+        return f"{seasons[year][key]:,}"
+
+    return re.sub(r"\{\{(countries|entries|bangladesh|rank) (\d{4})\}\}", figure, md)
+
+
 def render_page(fm: dict, md: str, ctx: dict) -> str:
-    blocks = parse_blocks(md)
+    blocks = parse_blocks(fill(md, ctx))
     first_h2 = next((k for k, b in enumerate(blocks) if b["t"] == "h2"), len(blocks))
     hero_blocks, rest = blocks[:first_h2], blocks[first_h2:]
     art = hero_art(fm)
@@ -419,14 +505,15 @@ def main() -> None:
         fm, md = read(path)
         pages.append({"path": path, "fm": fm, "md": md, "url": url_for(path)})
     world_data = yaml.safe_load((ROOT / "data" / "world.yml").read_text(encoding="utf-8"))
+    gallery_data = yaml.safe_load((ROOT / "data" / "gallery.yml").read_text(encoding="utf-8"))
     editions = sorted((p for p in pages if p["fm"].get("year")), key=lambda p: -int(p["fm"]["year"]))
     for p in pages:
         fm = p["fm"]
-        ctx = {"editions": editions, "fm": fm, "world": world_data}
+        ctx = {"editions": editions, "fm": fm, "world": world_data, "gallery": gallery_data}
         title = fm["title"] if p["url"] == "/" else f'{fm["title"]} · Wiki Loves Folklore Bangladesh'
         page = (
             template.replace("{{title}}", html.escape(title))
-            .replace("{{description}}", html.escape(fm.get("description", "")))
+            .replace("{{description}}", html.escape(fill(fm.get("description", ""), ctx)))
             .replace("{{canonical}}", SITE_URL + p["url"])
             .replace("{{licence}}", LICENCE_URL)
             .replace("{{v}}", ASSET_VERSION)

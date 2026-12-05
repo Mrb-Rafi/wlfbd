@@ -6,7 +6,7 @@ All content is licensed under [CC BY-SA 4.0](https://creativecommons.org/license
 
 ## How it works
 
-Pages are written in Markdown in `content/` and turned into plain HTML by one Python script. The output is static HTML and CSS with no JavaScript, ready for GitHub Pages (served from the repository root).
+Pages are written in Markdown in `content/` and turned into plain HTML by one Python script. The output is static HTML and CSS, ready for GitHub Pages (served from the repository root). One small script, `assets/js/slider.js`, adds buttons and autoplay to the winners slider; without it the slider still scrolls sideways.
 
 | Path | What it holds |
 |---|---|
@@ -15,16 +15,19 @@ Pages are written in Markdown in `content/` and turned into plain HTML by one Py
 | `templates/base.html` | The shared page: head, header, footer and licence notice. |
 | `assets/css/site.css` | Brand tokens (colour, type) and every component style. |
 | `assets/img/` | WLF Bangladesh logos and the mandala pattern (taken from the official banner). |
-| `data/world.yml` | International and regional prizes won from Bangladesh, shown on the home, winners and edition pages. |
+| `data/world.yml` | International and regional prizes won from Bangladesh, and each year's country and entry counts. |
+| `data/gallery.yml` | Featured pictures and quality images from the Bangladesh editions, shown on the home and gallery pages. |
 | `tools/build.py` | Builds the site. |
-| `index.html`, `winners/`, `participate/`, `editions/`, `licence/`, `sitemap.xml`, `robots.txt` | Built output. Don't edit these by hand. |
+| `index.html`, `winners/`, `gallery/`, `participate/`, `editions/`, `licence/`, `sitemap.xml`, `robots.txt` | Built output. Don't edit these by hand. |
 
 ## Brand
 
 - Colours: light `#F4F4F4` and green `#339966` (primary); red `#C6182D` and navy `#001A49` (secondary); coral, grey, yellow and blue (tertiary).
 - Type: headings in Bebas Neue (the brand's fallback for Sacco, which isn't a web font), body in Roboto.
 - Pattern: the faint mandala behind heroes and dark bands.
-- Photos: black and white with a solid colour shadow behind them, as in the brand book. They turn to colour on hover.
+- Logo: only on light backgrounds (the header and the light footer); the 2026 year mark is the favicon, as the brand book asks for small sizes.
+- Photos: decorative photos are black and white with a solid colour shadow behind them, as in the brand book, and turn to colour on hover. Prize winners, featured pictures and quality images are shown in full colour, because they are the entries themselves.
+- Only the brand palette is used; medals use yellow, grey and coral.
 
 ## Build
 
