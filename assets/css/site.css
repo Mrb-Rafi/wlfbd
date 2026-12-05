@@ -19,7 +19,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--light); color: var(--text); font: 400 17px/1.65 var(--body); -webkit-font-smoothing: antialiased; }
+body { margin: 0; overflow-x: clip; background: var(--light); color: var(--text); font: 400 17px/1.65 var(--body); -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--navy); text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 a:hover { color: var(--red); }
@@ -241,18 +241,27 @@ td { padding: 10px 14px; border-bottom: 1px solid var(--grey); vertical-align: t
 .dot[aria-current="true"] { background: var(--yellow); }
 
 /* featured pictures and quality images */
-.mosaic { columns: 3 300px; column-gap: 22px; margin-top: 30px; }
-.mosaic-item { break-inside: avoid; margin: 0 0 22px; position: relative; background: var(--white); }
-.mosaic-item img { width: 100%; height: auto; transition: transform .3s; }
-.mosaic-item a { display: block; overflow: hidden; }
-.mosaic-item a:hover img { transform: scale(1.03); }
-.mosaic-item figcaption { padding: 12px 14px 14px; font-size: 14px; color: var(--muted); }
-.mosaic-badge { display: inline-block; font: 16px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; background: var(--green); color: var(--white); padding: 4px 8px 2px; margin-bottom: 6px; }
-.mosaic-badge.is-quality { background: var(--navy); }
-.mosaic-item .photo-title { margin-bottom: 2px; }
-.mosaic-item .credit a { color: inherit; }
-.section-navy .mosaic-item .photo-title { color: var(--navy); }
-.section-navy .mosaic-item .credit { color: var(--muted); }
+/* edge to edge, no gaps: rows of photos at one height, each photo whole */
+/* --sbw (the scrollbar's width) is set by slider.js so the band ends exactly at the page edges */
+.mosaic { width: calc(100vw - var(--sbw, 0px)); margin: 30px 0 0 calc(50% - 50vw + var(--sbw, 0px) / 2); }
+.mosaic-row { display: flex; }
+.mosaic-item { flex: 1 1 0; min-width: 0; margin: 0; position: relative; overflow: hidden; background: var(--grey); }
+.mosaic-item a { display: block; height: 100%; }
+.mosaic-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.mosaic-item a:hover img, .mosaic-item a:focus-visible img { transform: scale(1.04); }
+.mosaic-item figcaption { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); background: rgba(0, 26, 73, .55);
+  padding: 2px 8px; font-size: 11px; line-height: 1.45; color: rgba(255, 255, 255, .9); pointer-events: none; }
+.mosaic-item figcaption a { display: inline; color: inherit; text-decoration: none; pointer-events: auto; }
+.mosaic-item figcaption a:hover { text-decoration: underline; }
+.mosaic-item figcaption { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mosaic-item .credit { display: inline; }
+.mosaic-item .photo-title { display: none; font-weight: 700; }
+.mosaic-item:hover .photo-title, .mosaic-item:focus-within .photo-title { display: inline; }
+.mosaic-item:hover .photo-title::after, .mosaic-item:focus-within .photo-title::after { content: " ·"; }
+@media (max-width: 600px) {
+  .mosaic-row { flex-wrap: wrap; }
+  .mosaic-item { flex: 1 1 100% !important; }
+}
 
 @media (max-width: 860px) {
   .slide { grid-template-columns: 1fr; }

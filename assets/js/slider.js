@@ -1,3 +1,8 @@
+// Full-width bands: measure the scrollbar so they reach exactly to the page edges.
+const setScrollbar = () => document.documentElement.style.setProperty("--sbw", `${window.innerWidth - document.documentElement.clientWidth}px`);
+setScrollbar();
+window.addEventListener("resize", setScrollbar);
+
 // Winners slider: previous/next buttons, dots and gentle autoplay.
 // Without JavaScript the slides still scroll sideways and the dots link to each slide.
 document.querySelectorAll("[data-slider]").forEach((slider) => {

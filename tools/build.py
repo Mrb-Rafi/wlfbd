@@ -23,7 +23,7 @@ TEMPLATE = ROOT / "templates" / "base.html"
 SITE_URL = "https://wlfbd.korikath.org"
 LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 COMMONS = "https://commons.wikimedia.org/wiki/"
-ASSET_VERSION = "9"
+ASSET_VERSION = "14"
 
 NAV = [("Home", "/"), ("Winners", "/winners/"), ("Gallery", "/gallery/"), ("Take part", "/participate/"), ("Editions", "/editions/"), ("Licence", "/licence/")]
 STAT_RE = re.compile(r"^\*\*([~\d][^*]*)\*\*\s*(.*)$")
@@ -312,27 +312,42 @@ def slider(ctx: dict) -> str:
 
 
 def mosaic(ctx: dict, which: str) -> str:
-    """Featured pictures and quality images from Commons, in full colour."""
+    """Featured pictures or quality images, edge to edge with no gaps and no cropping.
+    Photos are grouped into rows; inside a row each photo's width follows its shape, so every
+    row is one even height and fills the full width. The credit sits in a corner of each photo."""
     photos = ctx["gallery"]["photos"]
     if which == "featured":
         photos = [p for p in photos if p["featured"]]
     elif which == "quality":
         photos = [p for p in photos if not p["featured"]]
     photos = [p for p in photos if p["file"] not in ctx["winner_files"]]  # winners are shown with their prizes
-    figs = []
+    target = 3.4                     # sum of width/height ratios in a row: about three landscape photos
+    rows: list[list[dict]] = [[]]
     for p in photos:
-        place(p["file"], False)
-        page = commons_page(p["file"])
-        h = round(500 * p["h"] / p["w"])
-        badge = '<span class="mosaic-badge">Featured picture</span>' if p["featured"] else '<span class="mosaic-badge is-quality">Quality image</span>'
-        figs.append(
-            f'<figure class="mosaic-item"><a href="{page}" rel="noopener">'
-            f'<img src="{commons_img(p["file"], 500)}" srcset="{commons_img(p["file"], 500)} 500w, {commons_img(p["file"], 960)} 960w" '
-            f'sizes="(max-width: 600px) 100vw, 33vw" alt="{html.escape(p["title"])}" loading="lazy" width="500" height="{h}"></a>'
-            f'<figcaption>{badge}<span class="photo-title">{html.escape(p["title"])}</span>'
-            f'<span class="credit">{html.escape(p["author"])}, {p["year"]} · <a href="{page}" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>'
-        )
-    return f'<div class="mosaic">{"".join(figs)}</div>'
+        if sum(q["w"] / q["h"] for q in rows[-1]) >= target:
+            rows.append([])
+        rows[-1].append(p)
+    if len(rows) > 1 and sum(q["w"] / q["h"] for q in rows[-1]) < target * .6:
+        rows[-2].extend(rows.pop())  # no short, oversized last row
+    out = []
+    for row in rows:
+        total = sum(q["w"] / q["h"] for q in row)
+        figs = []
+        for p in row:
+            place(p["file"], False)
+            page = commons_page(p["file"])
+            ratio = p["w"] / p["h"]
+            vw = round(100 * ratio / total)
+            figs.append(
+                f'<figure class="mosaic-item" style="flex-grow:{ratio:.4f};aspect-ratio:{p["w"]}/{p["h"]}">'
+                f'<a href="{page}" rel="noopener"><img src="{commons_img(p["file"], 960)}" '
+                f'srcset="{commons_img(p["file"], 500)} 500w, {commons_img(p["file"], 960)} 960w, {commons_img(p["file"], 1280)} 1280w" '
+                f'sizes="(max-width: 600px) 100vw, {vw}vw" alt="{html.escape(p["title"])}" loading="lazy" width="960" height="{round(960 / ratio)}"></a>'
+                f'<figcaption><span class="photo-title">{html.escape(p["title"])}</span> '
+                f'<span class="credit">{html.escape(p["author"])}, {p["year"]}, <a href="{page}" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>'
+            )
+        out.append(f'<div class="mosaic-row">{"".join(figs)}</div>')
+    return f'<div class="mosaic">{"".join(out)}</div>'
 
 
 def gallery(items: list[dict], winner: bool = False) -> str:
