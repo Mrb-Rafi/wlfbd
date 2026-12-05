@@ -23,7 +23,7 @@ TEMPLATE = ROOT / "templates" / "base.html"
 SITE_URL = "https://wlfbd.korikath.org"
 LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 COMMONS = "https://commons.wikimedia.org/wiki/"
-ASSET_VERSION = "7"
+ASSET_VERSION = "8"
 
 NAV = [("Home", "/"), ("Winners", "/winners/"), ("Gallery", "/gallery/"), ("Take part", "/participate/"), ("Editions", "/editions/"), ("Licence", "/licence/")]
 STAT_RE = re.compile(r"^\*\*([~\d][^*]*)\*\*\s*(.*)$")
@@ -463,13 +463,17 @@ def hero_slideshow(files: list[str], ctx: dict) -> str:
         delay = k * HERO_SECONDS - 1.2   # the first slide is already showing when the page opens
         slides.append(
             f'<figure class="hero-slide" style="animation-delay:{delay:.1f}s">'
-            f'<img src="{commons_img(f, 1280)}" alt="{html.escape(p["title"])}" width="1280" height="{round(1280 * p["h"] / p["w"])}"'
-            + (' fetchpriority="high"' if k == 0 else ' loading="lazy"')
+            # The first two photos load with the page; the script in slider.js fetches the rest
+            # one at a time, in order, so a long slideshow doesn't weigh down the first visit.
+            + (f'<img src="{commons_img(f, 1280)}"' if k < 2 else f'<img data-src="{commons_img(f, 1280)}"')
+            + f' alt="{html.escape(p["title"])}" width="1280" height="{round(1280 * p["h"] / p["w"])}"'
+            + (' fetchpriority="high"' if k == 0 else "")
             + f'><figcaption><a href="{page}" rel="noopener">{html.escape(p["title"])}</a>'
             f'<span>{html.escape(p["author"])}, CC BY-SA 4.0</span></figcaption></figure>'
         )
     return (
         f'<style>{keyframes}.hero-slide{{animation-duration:{total}s}}</style>'
+        '<noscript><style>.hero-slide{animation:none!important}.hero-slide:first-child{opacity:1;visibility:visible}</style></noscript>'
         f'<div class="hero-slides" aria-label="Photos from Wiki Loves Folklore Bangladesh">{"".join(slides)}</div>'
     )
 

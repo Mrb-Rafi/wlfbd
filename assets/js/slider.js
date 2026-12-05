@@ -36,3 +36,19 @@ document.querySelectorAll("[data-slider]").forEach((slider) => {
   new IntersectionObserver(([en]) => (en.isIntersecting ? start() : stop()), { threshold: 0.3 }).observe(slider);
   mark();
 });
+
+// Home hero slideshow: the first photos come with the page; fetch the rest one at a time, in order.
+(() => {
+  const waiting = [...document.querySelectorAll(".hero-slide img[data-src]")];
+  if (!waiting.length) return;
+  const next = () => {
+    const img = waiting.shift();
+    if (!img) return;
+    img.addEventListener("load", next, { once: true });
+    img.addEventListener("error", next, { once: true });
+    img.src = img.dataset.src;
+    img.removeAttribute("data-src");
+  };
+  if (document.readyState === "complete") next();
+  else window.addEventListener("load", next, { once: true });
+})();
