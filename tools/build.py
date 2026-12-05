@@ -23,7 +23,7 @@ TEMPLATE = ROOT / "templates" / "base.html"
 SITE_URL = "https://wlfbd.korikath.org"
 LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 COMMONS = "https://commons.wikimedia.org/wiki/"
-ASSET_VERSION = "14"
+ASSET_VERSION = "15"
 
 NAV = [("Home", "/"), ("Winners", "/winners/"), ("Gallery", "/gallery/"), ("Take part", "/participate/"), ("Editions", "/editions/"), ("Licence", "/licence/")]
 STAT_RE = re.compile(r"^\*\*([~\d][^*]*)\*\*\s*(.*)$")
@@ -264,7 +264,10 @@ def world(ctx: dict, arg: str) -> str:
         year = int(arg.split()[0])
         items = [m for m in data["media"] if m["year"] == year]
         people = [p for p in data["people"] if p["year"] == year]
-        body = f'<div class="world-grid">{"".join(world_item(m, k) for k, m in enumerate(items))}</div>'
+        if titled:
+            body = f'<div class="world-grid">{"".join(world_item(m, k) for k, m in enumerate(items))}</div>'
+        else:
+            body = collage([sized({**m, "medal": MEDAL.get(m.get("rank"), "honour")}) for m in items], winner=True)
         if people:
             body += '<ul class="honours">' + "".join(
                 f'<li class="honour"><span class="honour-year">{p["year"]}</span><strong>{html.escape(p["award"])}</strong>'
@@ -311,43 +314,80 @@ def slider(ctx: dict) -> str:
     )
 
 
+SIZES: dict = {}   # file -> [width, height] of prize-winning files, from data/sizes.yml
+PLACE_MEDAL = {"first place": "gold", "second place": "silver", "third place": "bronze"}
+
+
+def collage(items: list[dict], winner: bool = False) -> str:
+    """Photos edge to edge with no gaps and no cropping, in rows of one height that fill the
+    page width; each photo's width follows its shape. Credits sit in a corner of each photo,
+    and prizes in a medal ribbon in the top corner. Items need file, w, h, title and author;
+    award, year, medal and video are optional."""
+    target = 3.4                     # sum of width/height ratios in a row: about three landscape photos
+    ratios = [p["w"] / p["h"] for p in items]
+    k = max(1, round(sum(ratios) / target))   # number of rows
+    rows: list[list[dict]] = [[] for _ in range(k)]
+    run = 0.0
+    for p, r in zip(items, ratios):
+        # put each photo in the row its middle falls in, so the rows come out evenly balanced
+        rows[min(k - 1, int((run + r / 2) / sum(ratios) * k))].append(p)
+        run += r
+    rows = [row for row in rows if row]
+    out = []
+    for row in rows:
+        total = sum(q["w"] / q["h"] for q in row)
+        figs = []
+        for p in row:
+            place(p["file"], winner)
+            page = commons_page(p["file"])
+            ratio = p["w"] / p["h"]
+            vw = round(100 * ratio / total)
+            if p.get("video"):
+                media = (f'<video controls preload="none" poster="{commons_img(p["file"], 1280)}" src="{commons_img(p["file"], 0)}">'
+                         f'<a href="{page}">Watch {html.escape(p["title"])} on Commons</a></video>')
+            else:
+                media = (f'<a href="{page}" rel="noopener"><img src="{commons_img(p["file"], 960)}" '
+                         f'srcset="{commons_img(p["file"], 500)} 500w, {commons_img(p["file"], 960)} 960w, {commons_img(p["file"], 1280)} 1280w" '
+                         f'sizes="(max-width: 600px) 100vw, {vw}vw" alt="{html.escape(p["title"])}" loading="lazy" width="960" height="{round(960 / ratio)}"></a>')
+            ribbon = ""
+            if p.get("award"):
+                year = f'<span class="ribbon-year">{p["year"]}</span>' if p.get("year") else ""
+                ribbon = f'<p class="ribbon">{year}{html.escape(p["award"])}</p>'
+            medal = f' medal-{p["medal"]}' if p.get("medal") else ""
+            video = " is-video" if p.get("video") else ""
+            figs.append(
+                f'<figure class="mosaic-item{medal}{video}" style="flex-grow:{ratio:.4f};aspect-ratio:{p["w"]}/{p["h"]}">'
+                f'{media}{ribbon}<figcaption><span class="photo-title">{html.escape(p["title"])}</span> '
+                f'<span class="credit">{html.escape(p["author"])}{", " + str(p["year"]) if p.get("year") and not p.get("award") else ""}, '
+                f'<a href="{page}" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>'
+            )
+        out.append(f'<div class="mosaic-row">{"".join(figs)}</div>')
+    return f'<div class="mosaic">{"".join(out)}</div>'
+
+
+def sized(item: dict) -> dict:
+    w, h = SIZES[item["file"]]
+    return {**item, "w": w, "h": h}
+
+
 def mosaic(ctx: dict, which: str) -> str:
-    """Featured pictures or quality images, edge to edge with no gaps and no cropping.
-    Photos are grouped into rows; inside a row each photo's width follows its shape, so every
-    row is one even height and fills the full width. The credit sits in a corner of each photo."""
+    """Featured pictures or quality images, as a collage."""
     photos = ctx["gallery"]["photos"]
     if which == "featured":
         photos = [p for p in photos if p["featured"]]
     elif which == "quality":
         photos = [p for p in photos if not p["featured"]]
     photos = [p for p in photos if p["file"] not in ctx["winner_files"]]  # winners are shown with their prizes
-    target = 3.4                     # sum of width/height ratios in a row: about three landscape photos
-    rows: list[list[dict]] = [[]]
-    for p in photos:
-        if sum(q["w"] / q["h"] for q in rows[-1]) >= target:
-            rows.append([])
-        rows[-1].append(p)
-    if len(rows) > 1 and sum(q["w"] / q["h"] for q in rows[-1]) < target * .6:
-        rows[-2].extend(rows.pop())  # no short, oversized last row
-    out = []
-    for row in rows:
-        total = sum(q["w"] / q["h"] for q in row)
-        figs = []
-        for p in row:
-            place(p["file"], False)
-            page = commons_page(p["file"])
-            ratio = p["w"] / p["h"]
-            vw = round(100 * ratio / total)
-            figs.append(
-                f'<figure class="mosaic-item" style="flex-grow:{ratio:.4f};aspect-ratio:{p["w"]}/{p["h"]}">'
-                f'<a href="{page}" rel="noopener"><img src="{commons_img(p["file"], 960)}" '
-                f'srcset="{commons_img(p["file"], 500)} 500w, {commons_img(p["file"], 960)} 960w, {commons_img(p["file"], 1280)} 1280w" '
-                f'sizes="(max-width: 600px) 100vw, {vw}vw" alt="{html.escape(p["title"])}" loading="lazy" width="960" height="{round(960 / ratio)}"></a>'
-                f'<figcaption><span class="photo-title">{html.escape(p["title"])}</span> '
-                f'<span class="credit">{html.escape(p["author"])}, {p["year"]}, <a href="{page}" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>'
-            )
-        out.append(f'<div class="mosaic-row">{"".join(figs)}</div>')
-    return f'<div class="mosaic">{"".join(out)}</div>'
+    return collage(photos)
+
+
+def winners_collage(items: list[dict]) -> str:
+    """A national edition's winners (front matter `winners:`), as a collage with their places."""
+    return collage([
+        sized({**it, "title": it.get("title") or Path(it["file"]).stem,
+               "medal": PLACE_MEDAL.get(str(it.get("award", "")).lower())})
+        for it in items
+    ], winner=True)
 
 
 def gallery(items: list[dict], winner: bool = False) -> str:
@@ -437,7 +477,8 @@ def render_blocks(blocks: list[dict], ctx: dict) -> str:
                 out.append(world(ctx, name.split(None, 1)[1] if " " in name else "all"))
             elif name.startswith("gallery"):
                 key = name.split(None, 1)[1] if " " in name else "gallery"
-                out.append(gallery(ctx["fm"].get(key) or [], winner=(key == "winners")))
+                items = ctx["fm"].get(key) or []
+                out.append(winners_collage(items) if key == "winners" else gallery(items))
         i += 1
     return "\n".join(out)
 
@@ -587,6 +628,7 @@ def main() -> None:
         pages.append({"path": path, "fm": fm, "md": md, "url": url_for(path)})
     world_data = yaml.safe_load((ROOT / "data" / "world.yml").read_text(encoding="utf-8"))
     gallery_data = yaml.safe_load((ROOT / "data" / "gallery.yml").read_text(encoding="utf-8"))
+    SIZES.update(yaml.safe_load((ROOT / "data" / "sizes.yml").read_text(encoding="utf-8")))
     editions = sorted((p for p in pages if p["fm"].get("year")), key=lambda p: -int(p["fm"]["year"]))
     winner_files = {m["file"] for m in world_data["media"]} | {w["file"] for p in pages for w in p["fm"].get("winners", [])}
     for p in pages:

@@ -258,6 +258,12 @@ td { padding: 10px 14px; border-bottom: 1px solid var(--grey); vertical-align: t
 .mosaic-item .photo-title { display: none; font-weight: 700; }
 .mosaic-item:hover .photo-title, .mosaic-item:focus-within .photo-title { display: inline; }
 .mosaic-item:hover .photo-title::after, .mosaic-item:focus-within .photo-title::after { content: " ·"; }
+/* prizes: the medal ribbon in the top corner; videos keep their controls clear */
+.mosaic-item .ribbon { position: absolute; z-index: 2; top: 12px; left: 12px; margin: 0; font-size: 20px; pointer-events: none; }
+.mosaic-item video { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--navy); }
+.mosaic-item.is-video figcaption { bottom: auto; top: 12px; left: auto; right: 12px; }
+.mosaic-item.is-video .ribbon { top: 12px; }
+.mosaic-item.is-video.medal-gold .ribbon, .mosaic-item.is-video .ribbon { max-width: calc(60% - 12px); }
 @media (max-width: 600px) {
   .mosaic-row { flex-wrap: wrap; }
   .mosaic-item { flex: 1 1 100% !important; }
