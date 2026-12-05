@@ -37,18 +37,64 @@ document.querySelectorAll("[data-slider]").forEach((slider) => {
   mark();
 });
 
-// Home hero slideshow: the first photos come with the page; fetch the rest one at a time, in order.
+// Home hero slideshow. A photo comes on screen only once it has fully loaded and decoded, so the
+// hero never shows an empty frame: if the next photo is still on its way, the current one simply
+// stays a little longer. While a photo is on screen the next two load, one after the other, not all at once.
 (() => {
-  const waiting = [...document.querySelectorAll(".hero-slide img[data-src]")];
-  if (!waiting.length) return;
-  const next = () => {
-    const img = waiting.shift();
-    if (!img) return;
-    img.addEventListener("load", next, { once: true });
-    img.addEventListener("error", next, { once: true });
-    img.src = img.dataset.src;
-    img.removeAttribute("data-src");
+  const box = document.querySelector(".hero-slides");
+  if (!box) return;
+  const slides = [...box.querySelectorAll(".hero-slide")];
+  const ms = (parseFloat(box.dataset.seconds) || 3.5) * 1000;
+  const fade = 900;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ready = new Map();   // slide -> promise that resolves true when its photo can be shown
+
+  const load = (slide) => {
+    if (ready.has(slide)) return ready.get(slide);
+    const img = slide.querySelector("img");
+    if (img.dataset.src) {
+      if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+      img.src = img.dataset.src;
+      img.removeAttribute("data-src");
+      img.removeAttribute("data-srcset");
+    }
+    const p = (img.complete && img.naturalWidth ? Promise.resolve() : new Promise((ok, fail) => {
+      img.addEventListener("load", ok, { once: true });
+      img.addEventListener("error", fail, { once: true });
+    })).then(() => img.decode && img.decode().catch(() => {})).then(() => true, () => false);
+    ready.set(slide, p);
+    return p;
   };
-  if (document.readyState === "complete") next();
-  else window.addEventListener("load", next, { once: true });
+
+  let current = 0;
+  load(slides[0]);
+  if (reduce || slides.length < 2) return;
+
+  const show = (i) => {
+    const old = slides[current];
+    old.classList.remove("is-on");
+    old.classList.add("was-on");
+    setTimeout(() => old.classList.remove("was-on"), fade + 50);
+    slides[i].classList.add("is-on");
+    current = i;
+  };
+
+  const step = async () => {
+    // find the next photo that loads; skip any that fail
+    let i = current;
+    for (let tries = 0; tries < slides.length; tries++) {
+      i = (i + 1) % slides.length;
+      if (await load(slides[i])) break;
+    }
+    // while this photo is on screen, the next two are already loading
+    load(slides[(i + 1) % slides.length]).then(() => load(slides[(i + 2) % slides.length]));
+    while (document.hidden) await new Promise((r) => document.addEventListener("visibilitychange", r, { once: true }));
+    if (i !== current) show(i);
+    setTimeout(step, ms);
+  };
+
+  load(slides[0]).then(() => {
+    load(slides[1]).then(() => load(slides[2 % slides.length]));
+    setTimeout(step, ms);
+  });
 })();

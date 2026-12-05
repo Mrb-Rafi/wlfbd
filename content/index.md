@@ -50,7 +50,7 @@ hero_slides:
   - "Dried padma river.jpg"
 ---
 
-# Share the folklore of _Bangladesh_
+# Share the Folklore of _Bangladesh_
 
 The Bangladesh edition of the world's photo contest for folk culture.
 

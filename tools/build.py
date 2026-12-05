@@ -23,7 +23,7 @@ TEMPLATE = ROOT / "templates" / "base.html"
 SITE_URL = "https://wlfbd.korikath.org"
 LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 COMMONS = "https://commons.wikimedia.org/wiki/"
-ASSET_VERSION = "8"
+ASSET_VERSION = "9"
 
 NAV = [("Home", "/"), ("Winners", "/winners/"), ("Gallery", "/gallery/"), ("Take part", "/participate/"), ("Editions", "/editions/"), ("Licence", "/licence/")]
 STAT_RE = re.compile(r"^\*\*([~\d][^*]*)\*\*\s*(.*)$")
@@ -440,41 +440,33 @@ def render_section_body(blocks: list[dict], ctx: dict) -> str:
     return f'{head}<div class="card-grid">{"".join(cards)}</div>'
 
 
-HERO_SECONDS = 5
+HERO_SECONDS = 3.5   # time each photo is on screen, crossfade included
 
 
 def hero_slideshow(files: list[str], ctx: dict) -> str:
-    """Auto-playing crossfade of colourful entries, in pure CSS. Each slide credits its author."""
+    """Hero slideshow of hand-picked colourful entries. slider.js runs it: it shows a photo only
+    once that photo has fully loaded, so there is never an empty frame. Without JavaScript the
+    first photo stays on screen. Each slide credits its author."""
     by_file = {p["file"]: p for p in ctx["gallery"]["photos"] + ctx["gallery"].get("more", [])}
-    n = len(files)
-    total = n * HERO_SECONDS
-    show = 100 / n                 # share of the cycle each slide is on screen
-    fade = 1.2 / total * 100       # fade length, as a share of the cycle
-    keyframes = (
-        "@keyframes hero-fade{"
-        f"0%{{opacity:0;visibility:visible}}{fade:.2f}%{{opacity:1}}{show:.2f}%{{opacity:1}}"
-        f"{show + fade:.2f}%{{opacity:0;visibility:visible}}{show + fade + 0.01:.2f}%,100%{{opacity:0;visibility:hidden}}}}"
-    )
     slides = []
     for k, f in enumerate(files):
         p = by_file[f]
         place(f, False)
         page = commons_page(f)
-        delay = k * HERO_SECONDS - 1.2   # the first slide is already showing when the page opens
+        src, srcset = commons_img(f, 1280), f"{commons_img(f, 1280)} 1280w, {commons_img(f, 1920)} 1920w"
+        # Only the first photo loads with the page; the script fetches the others in order.
+        attrs = (f'src="{src}" srcset="{srcset}" fetchpriority="high"' if k == 0
+                 else f'data-src="{src}" data-srcset="{srcset}"')
+        focus = ' style="object-position:50% 30%"' if p["h"] > p["w"] else ""   # tall photos: keep the faces
         slides.append(
-            f'<figure class="hero-slide" style="animation-delay:{delay:.1f}s">'
-            # The first two photos load with the page; the script in slider.js fetches the rest
-            # one at a time, in order, so a long slideshow doesn't weigh down the first visit.
-            + (f'<img src="{commons_img(f, 1280)}"' if k < 2 else f'<img data-src="{commons_img(f, 1280)}"')
-            + f' alt="{html.escape(p["title"])}" width="1280" height="{round(1280 * p["h"] / p["w"])}"'
-            + (' fetchpriority="high"' if k == 0 else "")
-            + f'><figcaption><a href="{page}" rel="noopener">{html.escape(p["title"])}</a>'
+            f'<figure class="hero-slide{" is-on" if k == 0 else ""}">'
+            f'<img {attrs} sizes="100vw" alt="{html.escape(p["title"])}" width="1280" height="{round(1280 * p["h"] / p["w"])}"{focus}>'
+            f'<figcaption><a href="{page}" rel="noopener">{html.escape(p["title"])}</a>'
             f'<span>{html.escape(p["author"])}, CC BY-SA 4.0</span></figcaption></figure>'
         )
     return (
-        f'<style>{keyframes}.hero-slide{{animation-duration:{total}s}}</style>'
-        '<noscript><style>.hero-slide{animation:none!important}.hero-slide:first-child{opacity:1;visibility:visible}</style></noscript>'
-        f'<div class="hero-slides" aria-label="Photos from Wiki Loves Folklore Bangladesh">{"".join(slides)}</div>'
+        f'<div class="hero-slides" data-seconds="{HERO_SECONDS}" aria-label="Photos from Wiki Loves Folklore Bangladesh">'
+        f'{"".join(slides)}</div>'
     )
 
 
@@ -503,10 +495,13 @@ def render_page(fm: dict, md: str, ctx: dict) -> str:
     hero_blocks, rest = blocks[:first_h2], blocks[first_h2:]
     art = hero_art(fm, ctx)
     kind = " hero-home" if fm.get("hero") == "home" else ""
+    hero_text = render_blocks(hero_blocks, ctx)
+    if kind:
+        hero_text = re.sub(r'<h1>([^<]+?)\s*<span class="kw">', r'<h1><span class="h1-lead">\1</span> <span class="kw">', hero_text, count=1)
     grid = " hero-grid" if art else ""
     parts = [
         f'<section class="hero{kind}"><div class="container{grid}">'
-        f'<div class="hero-text">{render_blocks(hero_blocks, ctx)}</div>'
+        f'<div class="hero-text">{hero_text}</div>'
         + (f'<div class="hero-art">{art}</div>' if art else "")
         + "</div></section>"
     ]
