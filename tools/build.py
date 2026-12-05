@@ -22,9 +22,9 @@ TEMPLATE = ROOT / "templates" / "base.html"
 SITE_URL = "https://wlfbd.korikath.org"
 LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 COMMONS = "https://commons.wikimedia.org/wiki/"
-ASSET_VERSION = "1"
+ASSET_VERSION = "3"
 
-NAV = [("Home", "/"), ("Take part", "/participate/"), ("Editions", "/editions/"), ("Licence", "/licence/")]
+NAV = [("Home", "/"), ("Winners", "/winners/"), ("Take part", "/participate/"), ("Editions", "/editions/"), ("Licence", "/licence/")]
 STAT_RE = re.compile(r"^\*\*([~\d][^*]*)\*\*\s*(.*)$")
 SHADOWS = ["green", "red", "blue", "yellow", "coral", "navy"]
 
@@ -105,6 +105,13 @@ def split_actions(buf: list[str]) -> list[dict]:
     out: list[dict] = []
     para: list[str] = []
     for ln in buf:
+        badge = re.fullmatch(r"\[★\s*(.+?)\]\((\S+?)\)", ln)
+        if badge:
+            if para:
+                out.append({"t": "p", "text": " ".join(para)})
+                para = []
+            out.append({"t": "badge", "text": badge.group(1), "url": badge.group(2)})
+            continue
         b = re.fullmatch(r"\[\[(.+?)\]\]\((\S+?)\)", ln)
         s = re.fullmatch(r"\[(.+?)\s*→\]\((\S+?)\)", ln)
         if b or s:
@@ -169,6 +176,79 @@ def photo(item: dict, n: int, width: int = 960) -> str:
     )
 
 
+def commons_page(file: str) -> str:
+    return COMMONS + "File:" + quote(file.replace(" ", "_"))
+
+
+MEDAL = {1: "gold", 2: "silver", 3: "bronze"}
+
+
+def world_item(m: dict, n: int, big: bool = False) -> str:
+    """A prize-winning entry: medal ribbon, photo or video, credit."""
+    page = commons_page(m["file"])
+    medal = MEDAL.get(m.get("rank"), "honour")
+    if m.get("video"):
+        media = (
+            f'<div class="photo-frame video-frame"><video controls preload="none" '
+            f'poster="{commons_img(m["file"], 1280 if big else 960)}" src="{commons_img(m["file"], 0).split("?")[0]}">'
+            f'<a href="{page}">Watch {html.escape(m["title"])} on Commons</a></video></div>'
+        )
+    else:
+        media = (
+            f'<a class="photo-frame" href="{page}" rel="noopener"><img src="{commons_img(m["file"], 1280 if big else 960)}" '
+            f'alt="{html.escape(m["title"])}" loading="lazy" width="960" height="720"></a>'
+        )
+    return (
+        f'<figure class="photo world-item medal-{medal}{" is-big" if big else ""} shadow-{SHADOWS[n % len(SHADOWS)]}">'
+        f'<p class="ribbon"><span class="ribbon-year">{m["year"]}</span>{html.escape(m["award"])}</p>{media}'
+        f'<figcaption><span class="photo-title">{html.escape(m["title"])}</span>'
+        f'<span class="credit">{"Video" if m.get("video") else "Photo"}: {html.escape(m["author"])}, '
+        f'<a href="{page}" rel="noopener">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>'
+    )
+
+
+def world(ctx: dict, arg: str) -> str:
+    data = ctx["world"]
+    if arg == "spotlight":
+        items = [m for m in data["media"] if m.get("featured")]
+        photos = [m for m in items if not m.get("video")]
+        videos = [m for m in items if m.get("video")]
+        big, rest = photos[0], photos[1:]
+        return (
+            f'<div class="spotlight">{world_item(big, 0, big=True)}'
+            f'<div class="spotlight-side">{"".join(world_item(m, k + 1) for k, m in enumerate(rest))}</div></div>'
+            f'<div class="video-row">{"".join(world_item(m, k + 3) for k, m in enumerate(videos))}</div>'
+        )
+    if arg == "people":
+        cards = "".join(
+            f'<li class="honour"><span class="honour-year">{p["year"]}</span>'
+            f'<strong>{html.escape(p["award"])}</strong>'
+            f'<a href="{COMMONS}User:{quote(p["user"].replace(" ", "_"))}" rel="noopener">{html.escape(p["user"])}</a>'
+            f'<span>{html.escape(p["detail"])}</span></li>'
+            for p in data["people"]
+        )
+        return f'<ul class="honours">{cards}</ul>'
+    if arg == "all":
+        items = data["media"]
+    elif arg == "others":
+        items = [m for m in data["media"] if not m.get("featured")]
+    elif arg == "mentions":
+        return gallery([{"file": m["file"], "author": m["author"], "award": f'Honourable mention, {m["year"]}'} for m in data["mentions"]])
+    else:
+        titled = arg.endswith(" titled")
+        year = int(arg.split()[0])
+        items = [m for m in data["media"] if m["year"] == year]
+        people = [p for p in data["people"] if p["year"] == year]
+        body = f'<div class="world-grid">{"".join(world_item(m, k) for k, m in enumerate(items))}</div>'
+        if people:
+            body += '<ul class="honours">' + "".join(
+                f'<li class="honour"><span class="honour-year">{p["year"]}</span><strong>{html.escape(p["award"])}</strong>'
+                f'<a href="{COMMONS}User:{quote(p["user"].replace(" ", "_"))}" rel="noopener">{html.escape(p["user"])}</a>'
+                f'<span>{html.escape(p["detail"])}</span></li>' for p in people) + "</ul>"
+        return (f'<h3 class="world-year">{year}</h3>' if titled else "") + body
+    return f'<div class="world-grid">{"".join(world_item(m, k) for k, m in enumerate(items))}</div>'
+
+
 def gallery(items: list[dict]) -> str:
     return f'<div class="gallery">{"".join(photo(it, n) for n, it in enumerate(items))}</div>'
 
@@ -219,6 +299,8 @@ def render_blocks(blocks: list[dict], ctx: dict) -> str:
                 i += 1
             out.append(f'<div class="actions">{"".join(group)}</div>')
             continue
+        elif t == "badge":
+            out.append(f'<a class="hero-badge" href="{html.escape(b["url"])}">{inline(b["text"])}</a>')
         elif t == "callout":
             out.append(f'<p class="callout">{inline(b["text"])}</p>')
         elif t == "table":
@@ -242,6 +324,8 @@ def render_blocks(blocks: list[dict], ctx: dict) -> str:
             name = b["name"]
             if name == "editions":
                 out.append(edition_cards(ctx["editions"]))
+            elif name.startswith("world"):
+                out.append(world(ctx, name.split(None, 1)[1] if " " in name else "all"))
             elif name.startswith("gallery"):
                 key = name.split(None, 1)[1] if " " in name else "gallery"
                 out.append(gallery(ctx["fm"].get(key) or []))
@@ -334,10 +418,11 @@ def main() -> None:
             continue
         fm, md = read(path)
         pages.append({"path": path, "fm": fm, "md": md, "url": url_for(path)})
+    world_data = yaml.safe_load((ROOT / "data" / "world.yml").read_text(encoding="utf-8"))
     editions = sorted((p for p in pages if p["fm"].get("year")), key=lambda p: -int(p["fm"]["year"]))
     for p in pages:
         fm = p["fm"]
-        ctx = {"editions": editions, "fm": fm}
+        ctx = {"editions": editions, "fm": fm, "world": world_data}
         title = fm["title"] if p["url"] == "/" else f'{fm["title"]} · Wiki Loves Folklore Bangladesh'
         page = (
             template.replace("{{title}}", html.escape(title))

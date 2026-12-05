@@ -15,8 +15,9 @@ Pages are written in Markdown in `content/` and turned into plain HTML by one Py
 | `templates/base.html` | The shared page: head, header, footer and licence notice. |
 | `assets/css/site.css` | Brand tokens (colour, type) and every component style. |
 | `assets/img/` | WLF Bangladesh logos and the mandala pattern (taken from the official banner). |
+| `data/world.yml` | International and regional prizes won from Bangladesh, shown on the home, winners and edition pages. |
 | `tools/build.py` | Builds the site. |
-| `index.html`, `participate/`, `editions/`, `licence/`, `sitemap.xml`, `robots.txt` | Built output. Don't edit these by hand. |
+| `index.html`, `winners/`, `participate/`, `editions/`, `licence/`, `sitemap.xml`, `robots.txt` | Built output. Don't edit these by hand. |
 
 ## Brand
 

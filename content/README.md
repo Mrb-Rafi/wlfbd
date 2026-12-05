@@ -14,3 +14,5 @@ Each Markdown file becomes a page: `content/participate.md` becomes `/participat
 - A list or table of `**number** label` lines becomes stat boxes.
 - A numbered list becomes numbered steps.
 - `::gallery` shows the photos listed under `gallery:` in the front matter; `::gallery winners` shows those under `winners:`. Each photo needs `file` (its name on Commons), `title`, `author` and, optionally, `award`.
+- `[★ text](url)` on its own line is a navy badge with a medal, used above the home-page heading.
+- International and regional prizes live in `data/world.yml`. `::world spotlight` shows the entries marked `featured`, `::world people` the prize-winning contributors, `::world 2025` one year's prizes (add `titled` for a year heading), and `::world mentions` the honourable mentions. Add new results there each year and every page picks them up.

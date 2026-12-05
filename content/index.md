@@ -26,6 +26,8 @@ gallery:
     author: Sultan Ahmed Niloy
 ---
 
+[★ 1st place in the world, 2024](/winners/)
+
 *the folk culture of bangladesh*
 
 # Share the folklore of _Bangladesh_
@@ -39,9 +41,20 @@ Wiki Loves Folklore Bangladesh is the national edition of Wiki Loves Folklore, t
 
 - **42,839** photos, videos and recordings shared over three editions
 - **20,551** files in the 2026 edition alone
+- **13** international and regional prizes won from Bangladesh
 - **3** editions, from 2024 to 2026
 
 *File counts from the Wiki Loves Folklore Bangladesh categories on Wikimedia Commons, December 2026.*
+
+## Bangladesh on the _world stage_ {.navy}
+
+Every entry in Wiki Loves Folklore Bangladesh also competes in the international contest, against tens of thousands of photos from more than 140 countries. Our photographers have won first place in the world, second place in the world, the South Asia regional prize and the best video prize, twice.
+
+::world spotlight
+
+::world people
+
+[[See every winner]](/winners/)
 
 ## What we _collect_
 
@@ -71,7 +84,7 @@ Saris, lungis, the dress of indigenous communities, jewellery and the way people
 
 Drying rice, mending nets, river crossings and the routines that make a place what it is.
 
-## The best of _2025_
+## National winners _2025_
 
 The national jury's top picks from Wiki Loves Folklore Bangladesh 2025. Hover over a photo to see it in colour, or open it on Commons.
 

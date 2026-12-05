@@ -181,3 +181,43 @@ td { padding: 10px 14px; border-bottom: 1px solid var(--grey); vertical-align: t
   h2[id] { scroll-margin-top: 150px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* world stage: international and regional prizes */
+.ribbon { display: inline-flex; align-items: stretch; margin: 0 0 14px; font-family: var(--display); font-size: 24px; line-height: 1; letter-spacing: .04em; text-transform: uppercase; background: var(--white); color: var(--navy); max-width: none; }
+.ribbon::before { content: ""; width: 34px; flex: none; background: var(--medal, var(--grey)) url(/assets/img/medal.svg) center / 22px no-repeat; }
+.ribbon-year { background: var(--red); color: var(--white); padding: 9px 10px 6px; margin-left: -12px; }
+.ribbon { padding: 0 12px 0 0; }
+.ribbon { gap: 12px; align-items: center; }
+.ribbon::before { align-self: stretch; min-height: 38px; }
+.medal-gold { --medal: #E5B53A; }
+.medal-silver { --medal: #B9C1CC; }
+.medal-bronze { --medal: #C98B5B; }
+.medal-honour { --medal: var(--green); }
+.is-big .ribbon { font-size: 34px; }
+.is-big .ribbon::before { width: 46px; background-size: 30px; }
+.is-big .ribbon-year { padding: 11px 14px 8px; }
+.world-item .photo-frame img { filter: none; }
+.world-item figcaption { font-size: 15px; }
+.is-big .photo-title { font-size: 22px; }
+.spotlight { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; margin-top: 30px; align-items: start; }
+.spotlight-side { display: grid; gap: 34px; }
+.video-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 44px; }
+.video-frame video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.world-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 40px 36px; margin-top: 30px; }
+.section-navy .photo figcaption, .section-navy .credit { color: #c9d2e3; }
+.section-navy .photo-title { color: var(--white); }
+.section-navy .credit a { color: inherit; }
+.section-navy .ribbon { background: var(--white); }
+.honours { list-style: none; padding: 0; margin: 36px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; max-width: none; }
+.honour { margin: 0; background: var(--white); color: var(--navy); padding: 18px 20px; border-top: 5px solid var(--yellow); display: flex; flex-direction: column; gap: 4px; }
+.honour strong { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1; text-transform: uppercase; color: var(--red); }
+.honour a { font-weight: 700; color: var(--green-dark); }
+.section-navy .honour a { color: var(--green-dark); }
+.honour span { font-size: 14px; color: var(--muted); }
+.honour .honour-year { font-family: var(--display); font-size: 20px; color: var(--navy); letter-spacing: .06em; }
+.hero-badge { display: inline-flex; align-items: center; gap: 10px; background: var(--navy); color: var(--white); padding: 8px 14px 6px; font-family: var(--display); font-size: 22px; letter-spacing: .05em; text-decoration: none; margin-bottom: 18px; }
+.hero-badge::before { content: ""; width: 22px; height: 22px; background: #E5B53A url(/assets/img/medal.svg) center / 16px no-repeat; border-radius: 50%; }
+.hero-badge:hover { color: var(--yellow); }
+@media (max-width: 860px) { .spotlight { grid-template-columns: 1fr; } .is-big .ribbon { font-size: 26px; } }
+.world-year { font-size: clamp(56px, 7vw, 84px); color: var(--red); margin: 56px 0 0; padding-top: 24px; border-top: 2px solid var(--grey); }
+.world-year:first-of-type { margin-top: 24px; }
