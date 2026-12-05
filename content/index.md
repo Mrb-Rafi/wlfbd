@@ -2,6 +2,16 @@
 title: Wiki Loves Folklore Bangladesh
 description: Wiki Loves Folklore Bangladesh is the national edition of the international photo contest for folk culture, organised by the Project Korikath community with institutional backing from Korikath Knowledge.
 hero: home
+# Hero slideshow: files from data/gallery.yml, shown in this order.
+hero_slides:
+  - Colors of Bishwa Ijtema.jpg
+  - Color of Friendship.jpg
+  - A Koch woman.jpg
+  - Havesting red chilies 32.jpg
+  - 05 Laal Kach Festival In Bangladesh Kazi Salahuddin Razu.jpg
+  - Woman sewing handfans.jpg
+  - Traditional floating fruits market 01.jpg
+  - Traditional floating vegetable garden 34.jpg
 ---
 
 # Share the folklore of _Bangladesh_

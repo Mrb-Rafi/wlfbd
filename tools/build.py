@@ -23,7 +23,7 @@ TEMPLATE = ROOT / "templates" / "base.html"
 SITE_URL = "https://wlfbd.korikath.org"
 LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 COMMONS = "https://commons.wikimedia.org/wiki/"
-ASSET_VERSION = "6"
+ASSET_VERSION = "7"
 
 NAV = [("Home", "/"), ("Winners", "/winners/"), ("Gallery", "/gallery/"), ("Take part", "/participate/"), ("Editions", "/editions/"), ("Licence", "/licence/")]
 STAT_RE = re.compile(r"^\*\*([~\d][^*]*)\*\*\s*(.*)$")
@@ -421,9 +421,42 @@ def render_section_body(blocks: list[dict], ctx: dict) -> str:
     return f'{head}<div class="card-grid">{"".join(cards)}</div>'
 
 
-def hero_art(fm: dict) -> str:
+HERO_SECONDS = 5
+
+
+def hero_slideshow(files: list[str], ctx: dict) -> str:
+    """Auto-playing crossfade of colourful entries, in pure CSS. Each slide credits its author."""
+    by_file = {p["file"]: p for p in ctx["gallery"]["photos"]}
+    n = len(files)
+    total = n * HERO_SECONDS
+    show = 100 / n                 # share of the cycle each slide is on screen
+    fade = 1.2 / total * 100       # fade length, as a share of the cycle
+    keyframes = (
+        "@keyframes hero-fade{"
+        f"0%{{opacity:0;visibility:visible}}{fade:.2f}%{{opacity:1}}{show:.2f}%{{opacity:1}}"
+        f"{show + fade:.2f}%{{opacity:0;visibility:visible}}{show + fade + 0.01:.2f}%,100%{{opacity:0;visibility:hidden}}}}"
+    )
+    slides = []
+    for k, f in enumerate(files):
+        p = by_file[f]
+        page = commons_page(f)
+        delay = k * HERO_SECONDS - 1.2   # the first slide is already showing when the page opens
+        slides.append(
+            f'<figure class="hero-slide" style="animation-delay:{delay:.1f}s">'
+            f'<img src="{commons_img(f, 1280)}" alt="{html.escape(p["title"])}" width="1280" height="{round(1280 * p["h"] / p["w"])}"'
+            + (' fetchpriority="high"' if k == 0 else ' loading="lazy"')
+            + f'><figcaption><a href="{page}" rel="noopener">{html.escape(p["title"])}</a>'
+            f'<span>{html.escape(p["author"])}, CC BY-SA 4.0</span></figcaption></figure>'
+        )
+    return (
+        f'<style>{keyframes}.hero-slide{{animation-duration:{total}s}}</style>'
+        f'<div class="hero-slides" aria-label="Photos from Wiki Loves Folklore Bangladesh">{"".join(slides)}</div>'
+    )
+
+
+def hero_art(fm: dict, ctx: dict) -> str:
     if fm.get("hero") == "home":
-        return '<img class="hero-logo" src="/assets/img/logo/WLFBD_Logo_03.svg" alt="Wiki Loves Folklore Bangladesh" width="480" height="243">'
+        return hero_slideshow(fm.get("hero_slides") or [], ctx)
     if fm.get("hero_photo"):
         return photo(fm["hero_photo"], 0)
     return ""
@@ -444,7 +477,7 @@ def render_page(fm: dict, md: str, ctx: dict) -> str:
     blocks = parse_blocks(fill(md, ctx))
     first_h2 = next((k for k, b in enumerate(blocks) if b["t"] == "h2"), len(blocks))
     hero_blocks, rest = blocks[:first_h2], blocks[first_h2:]
-    art = hero_art(fm)
+    art = hero_art(fm, ctx)
     kind = " hero-home" if fm.get("hero") == "home" else ""
     grid = " hero-grid" if art else ""
     parts = [
