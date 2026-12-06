@@ -312,7 +312,7 @@ td { padding: 10px 14px; border-bottom: 1px solid var(--grey); vertical-align: t
   .hero-home { display: block; min-height: 0; padding: 0 0 32px; }
   .hero-home .container { flex-direction: column; padding: 0 var(--gap); }
   .hero-home .hero-grid { flex-direction: column; }
-  .hero-home .hero-art { position: relative; inset: auto; order: -1; width: 100vw; margin: 0 0 24px calc(50% - 50vw); }
+  .hero-home .hero-art { position: relative; inset: auto; order: -1; align-self: flex-start; width: 100vw; margin: 0 0 24px calc(50% - 50vw); }
   .hero-slides { height: 66vw; }
   .hero-home .hero-text { width: auto; padding: 0; background: none; box-shadow: none; }
 }
