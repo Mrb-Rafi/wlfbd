@@ -174,10 +174,6 @@ td { padding: 10px 14px; border-bottom: 1px solid var(--grey); vertical-align: t
 }
 @media (max-width: 560px) {
   body { font-size: 16px; }
-  .header-inner { flex-direction: column; align-items: flex-start; padding: 10px 0; min-height: 0; }
-  .brand img { width: 84px; }
-  .nav { gap: 2px 16px; }
-  .nav a { font-size: 19px; }
   h2[id] { scroll-margin-top: 150px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
@@ -275,12 +271,6 @@ td { padding: 10px 14px; border-bottom: 1px solid var(--grey); vertical-align: t
 }
 .world-context { font-size: 18px; color: var(--muted); margin-top: 4px; }
 @media (max-width: 560px) {
-  .header-inner { flex-direction: row; align-items: center; gap: 12px; padding: 8px 0; }
-  .brand img { width: 64px; }
-  .site-header nav { min-width: 0; overflow-x: auto; scrollbar-width: none; }
-  .site-header nav::-webkit-scrollbar { display: none; }
-  .nav { flex-wrap: nowrap; gap: 14px; }
-  .nav a { font-size: 18px; white-space: nowrap; }
   h2[id] { scroll-margin-top: 80px; }
 }
 
@@ -322,7 +312,43 @@ td { padding: 10px 14px; border-bottom: 1px solid var(--grey); vertical-align: t
   .hero-home { display: block; min-height: 0; padding: 0 0 32px; }
   .hero-home .container { flex-direction: column; padding: 0 var(--gap); }
   .hero-home .hero-grid { flex-direction: column; }
-  .hero-home .hero-art { position: relative; inset: auto; order: -1; width: 100vw; margin: 0 0 24px calc(-1 * var(--gap)); }
+  .hero-home .hero-art { position: relative; inset: auto; order: -1; width: 100vw; margin: 0 0 24px calc(50% - 50vw); }
   .hero-slides { height: 66vw; }
   .hero-home .hero-text { width: auto; padding: 0; background: none; box-shadow: none; }
 }
+
+/* phones and small tablets: a large centred logo, and a menu button that opens a full-width panel */
+@media (max-width: 760px) {
+  .header-inner { position: relative; justify-content: center; min-height: 0; padding: 10px 0; }
+  .brand img { width: 136px; }
+  /* without JavaScript the menu stays visible, centred under the logo */
+  .header-inner { flex-wrap: wrap; }
+  .site-header nav { width: 100%; }
+  .nav { justify-content: center; gap: 2px 18px; }
+  .nav a { font-size: 20px; }
+  /* with JavaScript: the button, and the panel it opens */
+  .has-menu .menu-btn { display: flex; }
+  .has-menu .site-header nav { display: none; }
+  .has-menu.menu-open .site-header nav { display: block; position: absolute; left: 0; right: 0; top: 100%; background: var(--light) url(/assets/img/mandala.svg) right -180px bottom -220px / 460px no-repeat;
+    border-bottom: 2px solid var(--red); box-shadow: 0 18px 0 rgba(0, 26, 73, .08); }
+  .has-menu .site-header { position: sticky; }
+  .has-menu .header-inner { position: static; }
+  .has-menu .nav { flex-direction: column; gap: 0; padding: 6px var(--gap) 18px; }
+  .has-menu .nav li { border-bottom: 1px solid var(--grey); }
+  .has-menu .nav li:last-child { border-bottom: 0; }
+  .has-menu .nav a { display: block; font-size: 30px; padding: 12px 0 8px; text-align: center; border-bottom: 0; }
+  .has-menu .nav a[aria-current="page"] { color: var(--green); }
+  .has-menu .nav a[aria-current="page"]::after { content: ""; display: block; width: 36px; height: 3px; margin: 4px auto 0; background: var(--green); }
+}
+.menu-btn { display: none; position: absolute; right: var(--gap); top: 50%; transform: translateY(-50%); flex-direction: column; align-items: center; gap: 5px;
+  background: none; border: 0; padding: 6px 4px; cursor: pointer; color: var(--navy); font: 15px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+.menu-icon, .menu-icon::before, .menu-icon::after { display: block; width: 26px; height: 3px; background: var(--navy); transition: transform .2s, background .2s; }
+.menu-icon { position: relative; margin: 8px 0; }
+.menu-icon::before, .menu-icon::after { content: ""; position: absolute; left: 0; }
+.menu-icon::before { top: -8px; }
+.menu-icon::after { top: 8px; }
+.menu-open .menu-icon { background: transparent; }
+.menu-open .menu-icon::before { transform: translateY(8px) rotate(45deg); }
+.menu-open .menu-icon::after { transform: translateY(-8px) rotate(-45deg); }
+.menu-btn:hover, .menu-open .menu-btn { color: var(--green); }
+@media (prefers-reduced-motion: reduce) { .menu-icon, .menu-icon::before, .menu-icon::after { transition: none; } }

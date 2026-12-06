@@ -3,6 +3,26 @@ const setScrollbar = () => document.documentElement.style.setProperty("--sbw", `
 setScrollbar();
 window.addEventListener("resize", setScrollbar);
 
+// Phone menu: the button opens and closes the page list (see site.css). Without JavaScript the list
+// simply stays visible under the logo.
+(() => {
+  const btn = document.querySelector(".menu-btn");
+  if (!btn) return;
+  const root = document.documentElement;
+  root.classList.add("has-menu");
+  btn.hidden = false;
+  const label = btn.querySelector(".menu-label");
+  const set = (open) => {
+    root.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    label.textContent = open ? "Close" : "Menu";
+  };
+  btn.addEventListener("click", () => set(!root.classList.contains("menu-open")));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && root.classList.contains("menu-open")) { set(false); btn.focus(); } });
+  document.querySelectorAll("#site-nav a").forEach((a) => a.addEventListener("click", () => set(false)));
+  window.matchMedia("(min-width: 761px)").addEventListener("change", (m) => { if (m.matches) set(false); });
+})();
+
 // Winners slider: previous/next buttons, dots and gentle autoplay.
 // Without JavaScript the slides still scroll sideways and the dots link to each slide.
 document.querySelectorAll("[data-slider]").forEach((slider) => {
