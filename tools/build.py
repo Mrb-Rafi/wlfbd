@@ -23,7 +23,7 @@ TEMPLATE = ROOT / "templates" / "base.html"
 SITE_URL = "https://wlfbd.korikath.org"
 LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 COMMONS = "https://commons.wikimedia.org/wiki/"
-ASSET_VERSION = "18"
+ASSET_VERSION = "19"
 
 NAV = [("Home", "/"), ("Winners", "/winners/"), ("Gallery", "/gallery/"), ("Take part", "/participate/"), ("Editions", "/editions/")]
 FOOTER_NAV = NAV + [("Licence", "/licence/")]   # the licence is linked from the footer only
@@ -395,8 +395,31 @@ def gallery(items: list[dict], winner: bool = False) -> str:
     return f'<div class="gallery">{"".join(photo(it, n, winner=winner) for n, it in enumerate(items))}</div>'
 
 
+# The next edition, shown as a "coming soon" card above the others.
+UPCOMING = {
+    "year": 2027,
+    "title": "The fourth edition",
+    "text": "Wiki Loves Folklore Bangladesh 2027 is coming soon. Dates, prizes and how to take part will be announced here and in the "
+            "[Facebook group](https://www.facebook.com/groups/korikath/).",
+    "logo": "/assets/img/logo/WLFBD27_Year_Logo.svg",
+}
+
+
+def upcoming_card() -> str:
+    u = UPCOMING
+    return (
+        f'<article class="edition-card edition-soon" id="wlfbd-{u["year"]}">'
+        f'<img class="soon-logo" src="{u["logo"]}" alt="Wiki Loves Folklore Bangladesh {u["year"]}" width="75" height="212">'
+        f'<div><p class="soon-tag">Coming soon</p>'
+        f'<p class="edition-year">{u["year"]}</p>'
+        f'<h3>{html.escape(u["title"])}</h3>'
+        f'<p>{inline(u["text"])}</p></div>'
+        "</article>"
+    )
+
+
 def edition_cards(editions: list[dict], with_photos: bool = True) -> str:
-    cards = []
+    cards = [upcoming_card()] if UPCOMING else []
     for n, e in enumerate(editions):
         fm = e["fm"]
         cover = fm.get("card_photo") if with_photos else None
@@ -555,6 +578,9 @@ def render_page(fm: dict, md: str, ctx: dict) -> str:
     hero_text = render_blocks(hero_blocks, ctx)
     if kind:
         hero_text = re.sub(r'<h1>([^<]+?)\s*<span class="kw">', r'<h1><span class="h1-lead">\1</span> <span class="kw">', hero_text, count=1)
+        if UPCOMING:
+            hero_text = (f'<a class="soon-badge" href="/editions/#wlfbd-{UPCOMING["year"]}">'
+                         f'<span>{UPCOMING["year"]} edition</span> coming soon <span aria-hidden="true">→</span></a>') + hero_text
     grid = " hero-grid" if art else ""
     parts = [
         f'<section class="hero{kind}"><div class="container{grid}">'

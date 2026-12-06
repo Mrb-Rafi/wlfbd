@@ -360,3 +360,19 @@ td { padding: 10px 14px; border-bottom: 1px solid var(--grey); vertical-align: t
 .menu-open .menu-icon::after { transform: translateY(-8px) rotate(-45deg); }
 .menu-btn:hover, .menu-open .menu-btn { color: var(--green); }
 @media (prefers-reduced-motion: reduce) { .menu-icon, .menu-icon::before, .menu-icon::after { transition: none; } }
+
+/* the next edition: a "coming soon" card and a badge in the home hero */
+.edition-soon { scroll-margin-top: 170px; grid-column: 1 / -1; display: flex; align-items: center; gap: 32px; padding: 28px 32px; border-top: 6px solid var(--yellow); }
+.edition-soon .soon-logo { width: auto; height: 170px; flex: none; }
+.edition-soon .edition-year { margin-top: 0; }
+.edition-soon p:last-child { max-width: 60ch; margin-bottom: 0; }
+.soon-tag { font-family: var(--display); color: var(--red); font-size: 22px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 6px; }
+.soon-badge { display: inline-block; margin: 0 0 16px; padding: 5px 12px 3px; background: var(--yellow); color: var(--navy); font: 19px/1.1 var(--display);
+  letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+.soon-badge span:first-child { color: var(--red); }
+.soon-badge:hover, .soon-badge:focus-visible { background: var(--navy); color: var(--light); }
+.soon-badge:hover span:first-child, .soon-badge:focus-visible span:first-child { color: var(--yellow); }
+@media (max-width: 600px) {
+  .edition-soon { flex-direction: column; align-items: flex-start; gap: 18px; padding: 22px; }
+  .edition-soon .soon-logo { height: 120px; }
+}
