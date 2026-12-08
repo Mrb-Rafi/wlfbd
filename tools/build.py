@@ -23,7 +23,7 @@ TEMPLATE = ROOT / "templates" / "base.html"
 SITE_URL = "https://wlfbd.korikath.org"
 LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 COMMONS = "https://commons.wikimedia.org/wiki/"
-ASSET_VERSION = "26"
+ASSET_VERSION = "27"
 
 NAV = [("Home", "/"), ("Winners", "/winners/"), ("Gallery", "/gallery/"), ("Take part", "/participate/"), ("Editions", "/editions/"), ("Team", "/team/")]
 FOOTER_NAV = NAV + [("Licence", "/licence/")]   # the licence is linked from the footer only
@@ -463,7 +463,7 @@ def team_pic(m: dict) -> str:
     if m.get("photo"):
         base = f"/assets/img/team/{m['slug']}"
         return (f'<img src="{base}-480.jpg" srcset="{base}-480.jpg 480w, {base}-900.jpg 900w" '
-                f'sizes="(max-width: 700px) 92vw, 360px" width="480" height="600" alt="" loading="lazy">')
+                f'sizes="96px" width="480" height="600" alt="" loading="lazy">')
     return f'<span class="team-placeholder">{initials(m["name"])}</span>'
 
 
