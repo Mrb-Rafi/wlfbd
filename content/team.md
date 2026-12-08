@@ -18,7 +18,7 @@ The team was announced on 8 January 2025. Each profile is the one published with
 
 ::team
 
-*Team photos are provided by the members themselves and remain the property of their copyright holders. They are used with permission and are [not covered by CC BY-SA](/licence/#team-photos).*
+*Photographs of team members are © their respective copyright holders. All rights reserved. They are reproduced with permission and are excluded from the CC BY-SA 4.0 licence that applies to this website. See [Excluded material](/licence/#excluded-material).*
 
 ## Join the _team_
 

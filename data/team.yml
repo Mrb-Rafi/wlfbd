@@ -1,6 +1,7 @@
 # The Wiki Loves Folklore Bangladesh 2025 core organising team, as announced by Project Korikath
 # on 8 January 2025 (facebook.com/projectkorikath). Profiles are the ones published with that
 # announcement, lightly copy-edited. Photos only for members who supplied one (photo: true; files in assets/img/team/).
+# Member photos are NOT under CC BY-SA: they are (c) the member unless photo_copyright names another holder.
 members:
 - name: Dr. Josepha Elizabeth
   slug: josepha-elizabeth
@@ -27,6 +28,7 @@ members:
   photo: true
 - name: Wasiul Bahar
   slug: wasiul-bahar
+  photo: true
   role: Core organising team
   titles:
   - Project Lead, Project Korikath
@@ -38,6 +40,7 @@ members:
     Academically, Wasi is a business studies student, leveraging his expertise in accounting to support the operational and financial aspects of open knowledge organizations.'
 - name: Iftekhar Hossain Iftee
   slug: iftekhar-hossain-iftee
+  photo: true
   role: Core organising team
   titles:
   - Lead of Legal and Advocacy, Project Korikath

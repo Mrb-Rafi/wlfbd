@@ -23,7 +23,7 @@ TEMPLATE = ROOT / "templates" / "base.html"
 SITE_URL = "https://wlfbd.korikath.org"
 LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 COMMONS = "https://commons.wikimedia.org/wiki/"
-ASSET_VERSION = "30"
+ASSET_VERSION = "31"
 
 NAV = [("Home", "/"), ("Winners", "/winners/"), ("Gallery", "/gallery/"), ("Take part", "/participate/"), ("Editions", "/editions/"), ("Team", "/team/")]
 FOOTER_NAV = NAV + [("Licence", "/licence/")]   # the licence is linked from the footer only
@@ -628,12 +628,12 @@ def hero_slideshow(files: list[str], ctx: dict) -> str:
     )
 
 
-PORTRAIT_SIZES = {"josepha-elizabeth": (900, 1125), "tasmim-wadud-surma": (900, 1125)}  # all portraits: 4:5, head and shoulders
+PORTRAIT_SIZES = {slug: (900, 1125) for slug in ("josepha-elizabeth", "tasmim-wadud-surma", "iftekhar-hossain-iftee", "wasiul-bahar")}  # all portraits: 4:5, head and shoulders
 
 
-def photo_credit(m: dict) -> str:
-    """Who supplied a team portrait. Override with photo_credit in data/team.yml if a photographer should be named."""
-    return m.get("photo_credit") or f"Photo courtesy of {m['name']}"
+def photo_copyright(m: dict) -> str:
+    """The copyright holder of a member's photo: the member, unless data/team.yml names another (photo_copyright)."""
+    return m.get("photo_copyright") or m["name"]
 
 
 def portrait(m: dict) -> str:
@@ -646,8 +646,8 @@ def portrait(m: dict) -> str:
         f'<figure class="photo portrait shadow-green"><span class="photo-frame">'
         f'<img src="{base}-900.jpg" srcset="{base}-480.jpg 480w, {base}-900.jpg 900w" sizes="(max-width: 860px) 300px, 420px" '
         f'width="{w}" height="{h}" alt="{html.escape(name)}" fetchpriority="high"></span>'
-        f'<figcaption><span class="credit">{html.escape(photo_credit(m))}. © All rights reserved, used with permission; '
-        f'<a href="/licence/#team-photos">not covered by CC BY-SA</a>.</span></figcaption></figure>'
+        f'<figcaption><span class="credit">Photograph © {html.escape(photo_copyright(m))}. All rights reserved. Used with permission. '
+        f'<a href="/licence/#excluded-material">Not licensed under CC BY-SA 4.0</a>.</span></figcaption></figure>'
     )
 
 
