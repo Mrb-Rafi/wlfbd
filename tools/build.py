@@ -23,7 +23,7 @@ TEMPLATE = ROOT / "templates" / "base.html"
 SITE_URL = "https://wlfbd.korikath.org"
 LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 COMMONS = "https://commons.wikimedia.org/wiki/"
-ASSET_VERSION = "20"
+ASSET_VERSION = "21"
 
 NAV = [("Home", "/"), ("Winners", "/winners/"), ("Gallery", "/gallery/"), ("Take part", "/participate/"), ("Editions", "/editions/"), ("Team", "/team/")]
 FOOTER_NAV = NAV + [("Licence", "/licence/")]   # the licence is linked from the footer only
@@ -454,7 +454,7 @@ def first_sentence(text: str) -> str:
 
 
 def team_cards(members: list[dict]) -> str:
-    """Name cards for the organising team: no photos, just name, role and a one-line summary."""
+    """Name cards for the organising team: no photos, just name, role and a few volunteer titles."""
     cards = []
     for n, m in enumerate(members):
         url = f'/team/{m["slug"]}/'
@@ -462,8 +462,8 @@ def team_cards(members: list[dict]) -> str:
             f'<article class="team-card team-{TEAM_COLOURS[n % len(TEAM_COLOURS)]}">'
             f'<h3><a href="{url}">{html.escape(m["name"])}</a></h3>'
             f'<p class="team-role">{html.escape(m["role"])} · {m["edition"]}</p>'
-            f'<p>{html.escape(first_sentence(m["bio"]))}</p>'
-            f'<a class="text-link" href="{url}" aria-label="Read the profile of {html.escape(m["name"])}">read profile <span aria-hidden="true">→</span></a>'
+            + '<ul class="team-titles">' + "".join(f"<li>{html.escape(t)}</li>" for t in m.get("titles", [])) + "</ul>"
+            + f'<a class="text-link" href="{url}" aria-label="Read the profile of {html.escape(m["name"])}">read profile <span aria-hidden="true">→</span></a>'
             "</article>"
         )
     return f'<div class="team-grid">{"".join(cards)}</div>'

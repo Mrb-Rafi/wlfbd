@@ -5,6 +5,10 @@ members:
 - name: Dr. Josepha Elizabeth
   slug: josepha-elizabeth
   role: Core organising team
+  titles:
+  - Race Manager, international running community
+  - Rover Scout Leader
+  - Activist, Women Support Initiative Forum
   edition: 2025
   bio: 'Dr. Josepha Elizabeth has a passion for public health and research with a background as a doctor and public health professional. Josepha has devoted her career to improving the well-being of individuals and communities. She worked as a development worker at the root level as program manager and was involved in rescue, training and rehabilitation of the trafficked women and children who suffered from forced prostitution.
 
@@ -20,6 +24,9 @@ members:
 - name: Wasiul Bahar
   slug: wasiul-bahar
   role: Core organising team
+  titles:
+  - Project Lead, Project Korikath
+  - Wikimedia Foundation certified organiser
   edition: 2025
   bio: 'Wasi is an open knowledge advocate, with over four years of experience in organizing impactful Wikimedia and open knowledge initiatives. He is a certified organizer recognized by the Wikimedia Foundation. Currently, he serves as the project lead for "Project Korikath," where he combines his passion for photography with his commitment to open knowledge, contributing extensively to the world''s largest open media repository.
 
@@ -28,6 +35,9 @@ members:
 - name: Iftekhar Hossain Iftee
   slug: iftekhar-hossain-iftee
   role: Core organising team
+  titles:
+  - Lead of Legal and Advocacy, Project Korikath
+  - Grants Manager, WLF Bangladesh 2025
   edition: 2025
   bio: 'Iftekhar Hossain Iftee is currently the Lead of Legal and Advocacy at Project Korikath and Grants Manager for Wiki Loves Folklore Bangladesh 2025. He is an MBBS student at Sir Salimullah Medical College, Dhaka, and an alumnus of Notre Dame College.
 
@@ -45,26 +55,39 @@ members:
 - name: Tanvir Anjum Adib
   slug: tanvir-anjum-adib
   role: Core organising team
+  titles:
+  - Wikipedia editor, 150,000+ edits
+  - Wikimedia workshop organiser
   edition: 2025
   bio: Tanvir Anjum Adib has been an active contributor to Wikipedia for over seven years, amassing more than 150,000 global edits. He has organized workshops focused on Wikimedia projects and remains actively engaged in various on-wiki initiatives. In addition to his contributions to the Wikimedia movement, he is passionate about photography and graphic design. Currently pursuing an engineering degree in Chattogram, Adib is also an active member of a campus-based photography club.
 - name: Raida Tasnim
   slug: raida-tasnim
   role: Core organising team
+  titles:
+  - Graphic designer, Wiki Loves Food Philippines 2024
   edition: 2025
   bio: Raida Tasnim is an undergraduate student at Bangladesh Agricultural University, majoring in Bioinformatics Engineering. She is committed to creativity and community engagement through her participation in different club activities. She is currently volunteering as a graphic designer for a collaborative project between Project Shoili and PhilWiki community where she is creating visuals for Wiki Loves Food Philippines 2024, a national photography competition. Raida combines her academic background, adaptability, and growing expertise in design to contribute effectively to initiatives that promote innovation, inclusion, and cultural understanding.
 - name: Tahsin Tasnim Talha
   slug: tahsin-tasnim-talha
   role: Core organising team
+  titles:
+  - Brand designer, Project Korikath and Korikath Knowledge
   edition: 2025
   bio: Tahsin Tasnim Talha is a student of Electronics and Communication Engineering with a passion for Arts and Graphic Design. He helped design the logos and branding elements for several Open Knowledge and Wikimedia communities in Bangladesh like Project Korikath and Korikath Knowledge. Currently as a student and graphic designer, he is enthusiastic in open education and its positive social impact on communities. Which is why he is constantly helping volunteers and organizers with their task so that they can do what they do best- spreading the open knowledge movement. His current plan is to evolve in the field of graphic design to help other people focus on their task. Which is why, he is constantly working on his skills in graphic design, marketing, leadership, and ideation.
 - name: Ahnaf Tahmid Manan
   slug: ahnaf-tahmid-manan
   role: Core organising team
+  titles:
+  - Graphics and Visual Lead, Project Korikath
+  - Project Lead, Project Shoili
   edition: 2025
   bio: Ahnaf Tahmid Manan serves as the Graphics and Visual Lead of Project Korikath. He played a significant role as one of the pioneers behind Project Shoili and he is currently serving as the project lead there. Previously, Manan was an executive committee member of the Red Crescent team at his high school and held the position of Publication Officer for the Debating Club of the Laboratorians. His Wikimedia journey began with the NDEC Wikipedia Editorial and Research Team, where he is currently the Director of Communication. Manan is deeply passionate about making graphic elements freely accessible to everyone, aligning his efforts with the principles of open knowledge.
 - name: Fahima Musharrat
   slug: fahima-musharrat
   role: Core organising team
+  titles:
+  - Executive member, Holy Cross College English Language Club
+  - Volunteer, Bisshoshahitto Kendro
   edition: 2025
   bio: 'Fahima Musharrat is a student of Disaster Science and Climate Resilience at Dhaka University, with a passion for community engagement, education, and knowledge sharing. She has an amazing track record in science focused olympiads, becoming the regional champion of the National Earth Olympiad, Physics Olympiad, and the Math Olympiad, demonstrating her dedication to academic excellence.
 
@@ -76,6 +99,9 @@ members:
 - name: A.R Tawfique Hasan
   slug: a-r-tawfique-hasan
   role: Core organising team
+  titles:
+  - Organising team, Wiki Loves Earth Bangladesh 2024
+  - National Publication Lead, Science Bee
   edition: 2025
   bio: 'A.R Tawfique Hasan is a 12th-grade student at Notre Dame College, Dhaka. He is an enthusiast for open knowledge and scientific knowledge awareness. Apart from his academic studies, he participates in various co-curricular activities, such as participating in national-level Olympiads and organizing national-level festivals with his institutional club, NDEC. He is working as a volunteer at Project Korikath to contribute to the open knowledge sector. He was a part of the organizing team of Wiki Loves Earth Bangladesh 2024. He led several collaborative projects with several other Wikimedia communities.
 
@@ -87,6 +113,9 @@ members:
 - name: Md. Atiqur Rahman
   slug: atiqur-rahman
   role: Core organising team
+  titles:
+  - Co-founder, The Eraser and Chalontika Foundation
+  - Volunteer, Awaj Foundation
   edition: 2025
   bio: 'Md. Atiqur Rahman is a law graduate and emerging human rights professional with experience in voluntary work, organizing, and labor rights advocacy. Currently serving as an Assistant Programme Officer at Safety and Rights Society (SRS) and as a Legal Officer at Sommilito Sramik Federation (SSF), he is involved in legal counseling, labor litigation, workplace accident investigations, and facilitating awareness programs on occupational health and safety.
 
@@ -101,6 +130,10 @@ members:
 - name: Maliha Tahsin
   slug: maliha-tahsin
   role: Core organising team
+  titles:
+  - Youth advocate, DORP
+  - Founder, Reverie
+  - Volunteer, Jaago Foundation
   edition: 2025
   bio: 'Maliha Tahsin is a Development Studies student and an emerging voice in sustainable development and equity advocacy. Her work spans promoting open knowledge, championing environmental stewardship, and advocating for impactful policy reforms with a focus on empowering individuals and fostering systemic change.
 
@@ -112,16 +145,25 @@ members:
 - name: Nafiz Ahmed
   slug: nafiz-ahmed
   role: Core organising team
+  titles:
+  - Secretary of Conference Management, DRMC MUN Association
+  - Event coordinator, Dhaka Flow
   edition: 2025
   bio: Nafiz Ahmed is currently pursuing a BBA in Finance & Banking at Bangladesh University of Professionals (BUP). He completed his HSC in 2023 from Dhaka Residential Model College (DRMC), where he served as the Secretary of Conference Management for the DRMC Model United Nations Association. In addition to hosting DRMCMUN 2023, he also represented The Tech Academy as an event coordinator at Dhaka Flow, held at Gulshan Club.
 - name: Imam Ahmed Anik
   slug: imam-ahmed-anik
   role: Core organising team
+  titles:
+  - Volunteer editor, Wikimedia projects
+  - Type design for endangered scripts
   edition: 2025
   bio: Imam Ahmed Anik, a twelfth-grade student of Notre Dame College, Dhaka, Bangladesh, has a strong passion for open knowledge, open-source programming, linguistics, and graphic design. He actively contributes as a volunteer editor across various Wikimedia projects, specializing in translation, research, and graphic works. Anik has collaborated with multiple open education communities, striving to inspire others to embrace open knowledge. Currently, he is focusing on type design to preserve endangered scripts and enhance translation and transliteration between culturally diverse languages. Driven by a vision to amplify the voice of the Global South, he aims to foster inclusivity in open knowledge ecosystems.
 - name: Mariea Amzad Sawda
   slug: mariea-amzad-sawda
   role: Core organising team
+  titles:
+  - Volunteer organiser, Peace Café
+  - Mental health sessions, Moner Bondhu
   edition: 2025
   bio: 'Mariea Amzad Sawda is a third-year law student at BRAC University, with an interest in leadership and community development. She actively volunteers with Peace Café, where she organizes events, recruits members, and builds partnerships. Her initiatives focus on menstrual health awareness, mental well-being, and supporting underprivileged women through different programs.
 
@@ -133,6 +175,9 @@ members:
 - name: Imtiaz Ahmed Rohan
   slug: imtiaz-ahmed-rohan
   role: Core organising team
+  titles:
+  - Event In-Charge, Stand Up Dhaka
+  - Founding member, Bisorgo Forum
   edition: 2025
   bio: 'Imtiaz Ahmed Rohan is a Computer Science and Engineering student at American International University-Bangladesh (AIUB). He also works part-time as a presentation expert at "B Entertainment."
 
@@ -147,11 +192,17 @@ members:
 - name: Tasmim Wadud Surma
   slug: tasmim-wadud-surma
   role: Core organising team
+  titles:
+  - Volunteer, Red Crescent Society
+  - Volunteer, Bishho Shahityo Kendro
   edition: 2025
   bio: Tasmim Wadud Surma is a Management Information Systems student at the University of Dhaka and an alumna of Holy Cross College, where she completed her HSC. Her journey in volunteerism began early, with active participation in the Red Crescent Society during her school years and consistent involvement with Bishho Shahityo Kendro from class 6 to class 12. She also engaged in voluntary initiatives throughout her college life. She is currently contributing as an Admission Consultant at Excel Biz and is part of the ESM Department at Udvash.
 - name: Avik Dey Samya
   slug: avik-dey-samya
   role: Core organising team
+  titles:
+  - President, Iccheferry
+  - Executive member, Barisal University Quiz Society
   edition: 2025
   bio: 'Avik Dey Samya has significant experience in program management, organizational leadership, and community development. Serving as the President of Iccheferry, a social organization at Barisal University, he has led initiatives such as the ''Ichche Iftar and Eid Goods Distribution Program,'' ensuring equitable resource distribution to underprivileged communities. His leadership in the ''School of Life'' project is a good example of his ability to organize sessions on mental health, first aid, and moral values for primary school children in rural areas.
 
@@ -163,5 +214,8 @@ members:
 - name: Afiya Ibnath Ayshi
   slug: afiya-ibnath-ayshi
   role: Core organising team
+  titles:
+  - Volunteer, Give Bangladesh Foundation
+  - GEEP initiative, Travellettes of Bangladesh
   edition: 2025
   bio: Afiya Ibnath Ayshi is an English student at Dhaka University. She is committed to social work and cultural preservation. Her volunteer journey includes contributions to organizations like Bishwo Shahitto Kendro and ongoing work with the Give Bangladesh Foundation. She is also actively involved in the GEEP (Gender Equity and Empowerment Program) initiative by Travellettes of Bangladesh. Ayshi’s dedication to fostering diversity and inclusion, coupled with her volunteering experience and academic background, drives her mission to empower communities and enhance global cultural understanding.

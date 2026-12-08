@@ -384,7 +384,9 @@ td { padding: 10px 14px; border-bottom: 1px solid var(--grey); vertical-align: t
 .team-card h3 a { color: var(--navy); text-decoration: none; }
 .team-card h3 a:hover, .team-card h3 a:focus-visible { color: var(--green); }
 .team-role { font-family: var(--display); font-size: 17px; letter-spacing: .08em; text-transform: uppercase; color: var(--red); margin: 0 0 12px; }
-.team-card p:not(.team-role) { font-size: 16px; flex: 1; }
+.team-titles { list-style: none; margin: 0 0 16px; padding: 0; flex: 1; }
+.team-titles li { position: relative; padding-left: 16px; font-size: 15px; line-height: 1.35; margin-bottom: 6px; }
+.team-titles li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; background: var(--tc, var(--green)); }
 .team-card .text-link { align-self: flex-start; }
 .team-green { --tc: var(--green); } .team-red { --tc: var(--red); } .team-navy { --tc: var(--navy); }
 .team-coral { --tc: var(--coral); } .team-blue { --tc: var(--blue); } .team-yellow { --tc: var(--yellow); }
