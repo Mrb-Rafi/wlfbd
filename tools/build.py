@@ -23,7 +23,7 @@ TEMPLATE = ROOT / "templates" / "base.html"
 SITE_URL = "https://wlfbd.korikath.org"
 LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 COMMONS = "https://commons.wikimedia.org/wiki/"
-ASSET_VERSION = "21"
+ASSET_VERSION = "22"
 
 NAV = [("Home", "/"), ("Winners", "/winners/"), ("Gallery", "/gallery/"), ("Take part", "/participate/"), ("Editions", "/editions/"), ("Team", "/team/")]
 FOOTER_NAV = NAV + [("Licence", "/licence/")]   # the licence is linked from the footer only
@@ -485,18 +485,16 @@ def member_page(m: dict, members: list[dict]) -> dict:
     """A generated page for one team member, built from data/team.yml."""
     words = m["name"].split()
     heading = " ".join(words[:-1] + [f"_{words[-1]}_"])
-    given = next(w for w in words if not w.endswith(".") and w != "A.R")
     md = NL.join([
         f"*{m['edition']} organising team*", "",
         f"# {heading}", "",
-        f"{m['role']}, Wiki Loves Folklore Bangladesh {m['edition']}.", "",
-        "[[Meet the whole team]](/team/)", "",
-        f"## About _{given}_", "",
         m["bio"], "",
+        "[[Meet the whole team]](/team/)", "",
         f"::member-nav {m['slug']}", "",
     ])
     fm = {
         "title": m["name"],
+        "hero": "member",
         "description": f"{m['name']}, {m['role'].lower()} of Wiki Loves Folklore Bangladesh {m['edition']}. {first_sentence(m['bio'])}",
     }
     return {"path": None, "fm": fm, "md": md, "url": f"/team/{m['slug']}/"}
@@ -638,9 +636,9 @@ def render_page(fm: dict, md: str, ctx: dict) -> str:
     first_h2 = next((k for k, b in enumerate(blocks) if b["t"] == "h2"), len(blocks))
     hero_blocks, rest = blocks[:first_h2], blocks[first_h2:]
     art = hero_art(fm, ctx)
-    kind = " hero-home" if fm.get("hero") == "home" else ""
+    kind = {"home": " hero-home", "member": " hero-member"}.get(fm.get("hero"), "")
     hero_text = render_blocks(hero_blocks, ctx)
-    if kind:
+    if kind == " hero-home":
         hero_text = re.sub(r'<h1>([^<]+?)\s*<span class="kw">', r'<h1><span class="h1-lead">\1</span> <span class="kw">', hero_text, count=1)
         if UPCOMING:
             hero_text = (f'<a class="soon-badge" href="/editions/#wlfbd-{UPCOMING["year"]}">'

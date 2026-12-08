@@ -397,3 +397,9 @@ td { padding: 10px 14px; border-bottom: 1px solid var(--grey); vertical-align: t
 .member-nav .member-next { text-align: right; align-items: flex-end; }
 .member-prev span::before { content: "← "; } .member-next span::after { content: " →"; }
 @media (max-width: 600px) { .member-nav a { font-size: 21px; } }
+/* member profile: name, then the description straight away */
+.hero-member { padding: clamp(36px, 5vw, 64px) 0 clamp(40px, 5vw, 64px); }
+.hero-member h1 { margin-bottom: 22px; }
+.hero-member .hero-text > p:not(.eyebrow) { font-size: 18px; max-width: 70ch; }
+.hero-member .actions { margin-top: 30px; }
+.hero-member .member-nav { max-width: 70ch; }
