@@ -23,7 +23,7 @@ TEMPLATE = ROOT / "templates" / "base.html"
 SITE_URL = "https://wlfbd.korikath.org"
 LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 COMMONS = "https://commons.wikimedia.org/wiki/"
-ASSET_VERSION = "24"
+ASSET_VERSION = "26"
 
 NAV = [("Home", "/"), ("Winners", "/winners/"), ("Gallery", "/gallery/"), ("Take part", "/participate/"), ("Editions", "/editions/"), ("Team", "/team/")]
 FOOTER_NAV = NAV + [("Licence", "/licence/")]   # the licence is linked from the footer only
@@ -453,17 +453,32 @@ def first_sentence(text: str) -> str:
     return m.group(1) if m else text
 
 
+def initials(name: str) -> str:
+    words = [w for w in name.split() if not w.endswith(".") and w != "A.R"]
+    return (words[0][0] + words[-1][0]).upper()
+
+
+def team_pic(m: dict) -> str:
+    """The member's 4:5 portrait, or a placeholder with their initials until one is supplied."""
+    if m.get("photo"):
+        base = f"/assets/img/team/{m['slug']}"
+        return (f'<img src="{base}-480.jpg" srcset="{base}-480.jpg 480w, {base}-900.jpg 900w" '
+                f'sizes="(max-width: 700px) 92vw, 360px" width="480" height="600" alt="" loading="lazy">')
+    return f'<span class="team-placeholder">{initials(m["name"])}</span>'
+
+
 def team_cards(members: list[dict]) -> str:
-    """Name cards for the organising team: no photos, just name, role and a few volunteer titles."""
+    """Cards for the organising team: portrait (or initials placeholder), name, role and a few volunteer titles."""
     cards = []
     for n, m in enumerate(members):
         url = f'/team/{m["slug"]}/'
         cards.append(
             f'<article class="team-card team-{TEAM_COLOURS[n % len(TEAM_COLOURS)]}">'
-            f'<h3><a href="{url}">{html.escape(m["name"])}</a></h3>'
+            f'<a class="team-pic" href="{url}" tabindex="-1" aria-hidden="true">{team_pic(m)}</a>'
+            f'<div class="team-body"><h3><a href="{url}">{html.escape(m["name"])}</a></h3>'
             f'<p class="team-role">{html.escape(m["role"])} · {m["edition"]}</p>'
             + '<ul class="team-titles">' + "".join(f"<li>{html.escape(t)}</li>" for t in m.get("titles", [])) + "</ul>"
-            + f'<a class="text-link" href="{url}" aria-label="Read the profile of {html.escape(m["name"])}">read profile <span aria-hidden="true">→</span></a>'
+            + f'<a class="text-link" href="{url}" aria-label="Read the profile of {html.escape(m["name"])}">read profile <span aria-hidden="true">→</span></a></div>'
             "</article>"
         )
     return f'<div class="team-grid">{"".join(cards)}</div>'
