@@ -23,9 +23,9 @@ TEMPLATE = ROOT / "templates" / "base.html"
 SITE_URL = "https://wlfbd.korikath.org"
 LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 COMMONS = "https://commons.wikimedia.org/wiki/"
-ASSET_VERSION = "19"
+ASSET_VERSION = "20"
 
-NAV = [("Home", "/"), ("Winners", "/winners/"), ("Gallery", "/gallery/"), ("Take part", "/participate/"), ("Editions", "/editions/")]
+NAV = [("Home", "/"), ("Winners", "/winners/"), ("Gallery", "/gallery/"), ("Take part", "/participate/"), ("Editions", "/editions/"), ("Team", "/team/")]
 FOOTER_NAV = NAV + [("Licence", "/licence/")]   # the licence is linked from the footer only
 STAT_RE = re.compile(r"^\*\*([~\d][^*]*)\*\*\s*(.*)$")
 SHADOWS = ["green", "red", "blue", "yellow", "coral", "navy"]
@@ -442,6 +442,66 @@ def edition_cards(editions: list[dict], with_photos: bool = True) -> str:
     return f'<div class="edition-grid">{"".join(cards)}</div>'
 
 
+TEAM_COLOURS = ["green", "red", "navy", "coral", "blue", "yellow"]
+
+
+NL = "\n"
+
+
+def first_sentence(text: str) -> str:
+    m = re.match(r"(.{20,}?[a-z0-9)\"'][.!?])(\s|$)", text.split(NL)[0])
+    return m.group(1) if m else text
+
+
+def team_cards(members: list[dict]) -> str:
+    """Name cards for the organising team: no photos, just name, role and a one-line summary."""
+    cards = []
+    for n, m in enumerate(members):
+        url = f'/team/{m["slug"]}/'
+        cards.append(
+            f'<article class="team-card team-{TEAM_COLOURS[n % len(TEAM_COLOURS)]}">'
+            f'<h3><a href="{url}">{html.escape(m["name"])}</a></h3>'
+            f'<p class="team-role">{html.escape(m["role"])} · {m["edition"]}</p>'
+            f'<p>{html.escape(first_sentence(m["bio"]))}</p>'
+            f'<a class="text-link" href="{url}" aria-label="Read the profile of {html.escape(m["name"])}">read profile <span aria-hidden="true">→</span></a>'
+            "</article>"
+        )
+    return f'<div class="team-grid">{"".join(cards)}</div>'
+
+
+def member_nav(members: list[dict], slug: str) -> str:
+    """Links to the previous and next team member, wrapping round."""
+    i = next(n for n, m in enumerate(members) if m["slug"] == slug)
+    prev_m, next_m = members[i - 1], members[(i + 1) % len(members)]
+    return (
+        '<nav class="member-nav" aria-label="More of the team">'
+        f'<a class="member-prev" href="/team/{prev_m["slug"]}/"><span>Previous</span>{html.escape(prev_m["name"])}</a>'
+        f'<a class="member-next" href="/team/{next_m["slug"]}/"><span>Next</span>{html.escape(next_m["name"])}</a>'
+        "</nav>"
+    )
+
+
+def member_page(m: dict, members: list[dict]) -> dict:
+    """A generated page for one team member, built from data/team.yml."""
+    words = m["name"].split()
+    heading = " ".join(words[:-1] + [f"_{words[-1]}_"])
+    given = next(w for w in words if not w.endswith(".") and w != "A.R")
+    md = NL.join([
+        f"*{m['edition']} organising team*", "",
+        f"# {heading}", "",
+        f"{m['role']}, Wiki Loves Folklore Bangladesh {m['edition']}.", "",
+        "[[Meet the whole team]](/team/)", "",
+        f"## About _{given}_", "",
+        m["bio"], "",
+        f"::member-nav {m['slug']}", "",
+    ])
+    fm = {
+        "title": m["name"],
+        "description": f"{m['name']}, {m['role'].lower()} of Wiki Loves Folklore Bangladesh {m['edition']}. {first_sentence(m['bio'])}",
+    }
+    return {"path": None, "fm": fm, "md": md, "url": f"/team/{m['slug']}/"}
+
+
 def render_blocks(blocks: list[dict], ctx: dict) -> str:
     out: list[str] = []
     i = 0
@@ -499,6 +559,10 @@ def render_blocks(blocks: list[dict], ctx: dict) -> str:
                 out.append(mosaic(ctx, name.split(None, 1)[1] if " " in name else "all"))
             elif name.startswith("world"):
                 out.append(world(ctx, name.split(None, 1)[1] if " " in name else "all"))
+            elif name.startswith("member-nav"):
+                out.append(member_nav(ctx["team"], name.split()[1]))
+            elif name == "team":
+                out.append(team_cards(ctx["team"]))
             elif name.startswith("gallery"):
                 key = name.split(None, 1)[1] if " " in name else "gallery"
                 items = ctx["fm"].get(key) or []
@@ -656,12 +720,14 @@ def main() -> None:
     world_data = yaml.safe_load((ROOT / "data" / "world.yml").read_text(encoding="utf-8"))
     gallery_data = yaml.safe_load((ROOT / "data" / "gallery.yml").read_text(encoding="utf-8"))
     SIZES.update(yaml.safe_load((ROOT / "data" / "sizes.yml").read_text(encoding="utf-8")))
+    team = yaml.safe_load((ROOT / "data" / "team.yml").read_text(encoding="utf-8"))["members"]
+    pages += [member_page(m, team) for m in team]
     editions = sorted((p for p in pages if p["fm"].get("year")), key=lambda p: -int(p["fm"]["year"]))
     winner_files = {m["file"] for m in world_data["media"]} | {w["file"] for p in pages for w in p["fm"].get("winners", [])}
     for p in pages:
         fm = p["fm"]
         PAGE["url"] = p["url"]
-        ctx = {"editions": editions, "fm": fm, "world": world_data, "gallery": gallery_data, "winner_files": winner_files}
+        ctx = {"editions": editions, "fm": fm, "world": world_data, "gallery": gallery_data, "winner_files": winner_files, "team": team}
         title = fm["title"] if p["url"] == "/" else f'{fm["title"]} · Wiki Loves Folklore Bangladesh'
         page = (
             template.replace("{{title}}", html.escape(title))

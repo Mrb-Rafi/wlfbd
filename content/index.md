@@ -128,5 +128,5 @@ Wiki Loves Folklore Bangladesh is organised by the Project Korikath community, w
 
 > **Callout:** Want to help organise the next edition, or partner with us? Write to us at [contact@korikath.org](mailto:contact@korikath.org).
 
-[[Join the Facebook group]](https://www.facebook.com/groups/korikath/)
+[[Meet the team]](/team/)
 [about Korikath Knowledge →](https://korikath.org/)

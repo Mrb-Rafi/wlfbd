@@ -376,3 +376,22 @@ td { padding: 10px 14px; border-bottom: 1px solid var(--grey); vertical-align: t
   .edition-soon { flex-direction: column; align-items: flex-start; gap: 18px; padding: 22px; }
   .edition-soon .soon-logo { height: 120px; }
 }
+
+/* organising team: name cards without photos */
+.team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; margin-top: 30px; }
+.team-card { display: flex; flex-direction: column; background: var(--white); padding: 20px 22px 22px; border-top: 6px solid var(--tc, var(--green)); }
+.team-card h3 { font-size: 30px; line-height: 1; margin: 0 0 6px; }
+.team-card h3 a { color: var(--navy); text-decoration: none; }
+.team-card h3 a:hover, .team-card h3 a:focus-visible { color: var(--green); }
+.team-role { font-family: var(--display); font-size: 17px; letter-spacing: .08em; text-transform: uppercase; color: var(--red); margin: 0 0 12px; }
+.team-card p:not(.team-role) { font-size: 16px; flex: 1; }
+.team-card .text-link { align-self: flex-start; }
+.team-green { --tc: var(--green); } .team-red { --tc: var(--red); } .team-navy { --tc: var(--navy); }
+.team-coral { --tc: var(--coral); } .team-blue { --tc: var(--blue); } .team-yellow { --tc: var(--yellow); }
+.member-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--grey); }
+.member-nav a { display: flex; flex-direction: column; gap: 2px; font: 26px/1 var(--display); color: var(--navy); text-decoration: none; text-transform: uppercase; }
+.member-nav a span { font: 700 13px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
+.member-nav a:hover, .member-nav a:focus-visible { color: var(--green); }
+.member-nav .member-next { text-align: right; align-items: flex-end; }
+.member-prev span::before { content: "← "; } .member-next span::after { content: " →"; }
+@media (max-width: 600px) { .member-nav a { font-size: 21px; } }
