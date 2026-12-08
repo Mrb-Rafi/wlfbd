@@ -18,6 +18,8 @@ The team was announced on 8 January 2025. Each profile is the one published with
 
 ::team
 
+*Team photos are provided by the members themselves and remain the property of their copyright holders. They are used with permission and are [not covered by CC BY-SA](/licence/#team-photos).*
+
 ## Join the _team_
 
 Want to help organise the next edition? Write to us at [contact@korikath.org](mailto:contact@korikath.org).
