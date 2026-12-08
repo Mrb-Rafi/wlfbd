@@ -23,7 +23,7 @@ TEMPLATE = ROOT / "templates" / "base.html"
 SITE_URL = "https://wlfbd.korikath.org"
 LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 COMMONS = "https://commons.wikimedia.org/wiki/"
-ASSET_VERSION = "23"
+ASSET_VERSION = "24"
 
 NAV = [("Home", "/"), ("Winners", "/winners/"), ("Gallery", "/gallery/"), ("Take part", "/participate/"), ("Editions", "/editions/"), ("Team", "/team/")]
 FOOTER_NAV = NAV + [("Licence", "/licence/")]   # the licence is linked from the footer only
@@ -613,11 +613,11 @@ def hero_slideshow(files: list[str], ctx: dict) -> str:
     )
 
 
-PORTRAIT_SIZES = {"josepha-elizabeth": (900, 1126), "tasmim-wadud-surma": (900, 1200)}
+PORTRAIT_SIZES = {"josepha-elizabeth": (900, 1125), "tasmim-wadud-surma": (900, 1125)}  # all portraits: 4:5, head and shoulders
 
 
 def portrait(slug: str, name: str) -> str:
-    """A team member's own photo in the site's offset-colour frame, shown whole (no cropping)."""
+    """A team member's own photo (cropped 4:5, head and shoulders) in the site's offset-colour frame."""
     w, h = PORTRAIT_SIZES[slug]
     base = f"/assets/img/team/{slug}"
     return (

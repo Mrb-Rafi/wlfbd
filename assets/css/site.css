@@ -403,7 +403,7 @@ td { padding: 10px 14px; border-bottom: 1px solid var(--grey); vertical-align: t
 .hero-member .hero-text > p:not(.eyebrow) { font-size: 18px; max-width: 70ch; }
 .hero-member .actions { margin-top: 30px; }
 .hero-member .member-nav { max-width: 70ch; }
-/* member portrait: whole photo, never cropped, in the brand's offset-colour frame */
+/* member portrait: 4:5 head-and-shoulders crop, in the brand offset-colour frame */
 .hero-member .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(240px, 400px); align-items: start; }
 .portrait .photo-frame img { aspect-ratio: auto; height: auto; filter: none; }
 .portrait .photo-frame:hover img { transform: none; }
