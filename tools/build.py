@@ -23,7 +23,7 @@ TEMPLATE = ROOT / "templates" / "base.html"
 SITE_URL = "https://wlfbd.korikath.org"
 LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 COMMONS = "https://commons.wikimedia.org/wiki/"
-ASSET_VERSION = "22"
+ASSET_VERSION = "23"
 
 NAV = [("Home", "/"), ("Winners", "/winners/"), ("Gallery", "/gallery/"), ("Take part", "/participate/"), ("Editions", "/editions/"), ("Team", "/team/")]
 FOOTER_NAV = NAV + [("Licence", "/licence/")]   # the licence is linked from the footer only
@@ -495,6 +495,7 @@ def member_page(m: dict, members: list[dict]) -> dict:
     fm = {
         "title": m["name"],
         "hero": "member",
+        "portrait": m["slug"] if m.get("photo") else None,
         "description": f"{m['name']}, {m['role'].lower()} of Wiki Loves Folklore Bangladesh {m['edition']}. {first_sentence(m['bio'])}",
     }
     return {"path": None, "fm": fm, "md": md, "url": f"/team/{m['slug']}/"}
@@ -612,9 +613,25 @@ def hero_slideshow(files: list[str], ctx: dict) -> str:
     )
 
 
+PORTRAIT_SIZES = {"josepha-elizabeth": (900, 1126), "tasmim-wadud-surma": (900, 1200)}
+
+
+def portrait(slug: str, name: str) -> str:
+    """A team member's own photo in the site's offset-colour frame, shown whole (no cropping)."""
+    w, h = PORTRAIT_SIZES[slug]
+    base = f"/assets/img/team/{slug}"
+    return (
+        f'<figure class="photo portrait shadow-green"><span class="photo-frame">'
+        f'<img src="{base}-900.jpg" srcset="{base}-480.jpg 480w, {base}-900.jpg 900w" sizes="(max-width: 860px) 300px, 420px" '
+        f'width="{w}" height="{h}" alt="{html.escape(name)}" fetchpriority="high"></span></figure>'
+    )
+
+
 def hero_art(fm: dict, ctx: dict) -> str:
     if fm.get("hero") == "home":
         return hero_slideshow(fm.get("hero_slides") or [], ctx)
+    if fm.get("portrait"):
+        return portrait(fm["portrait"], fm["title"])
     if fm.get("hero_photo"):
         return photo(fm["hero_photo"], 0)
     return ""

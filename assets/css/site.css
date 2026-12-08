@@ -403,3 +403,12 @@ td { padding: 10px 14px; border-bottom: 1px solid var(--grey); vertical-align: t
 .hero-member .hero-text > p:not(.eyebrow) { font-size: 18px; max-width: 70ch; }
 .hero-member .actions { margin-top: 30px; }
 .hero-member .member-nav { max-width: 70ch; }
+/* member portrait: whole photo, never cropped, in the brand's offset-colour frame */
+.hero-member .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(240px, 400px); align-items: start; }
+.portrait .photo-frame img { aspect-ratio: auto; height: auto; filter: none; }
+.portrait .photo-frame:hover img { transform: none; }
+@media (max-width: 860px) {
+  .hero-member .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  .hero-member .hero-art { order: -1; }
+  .hero-member .portrait { max-width: 300px; }
+}

@@ -1,6 +1,6 @@
 # The Wiki Loves Folklore Bangladesh 2025 core organising team, as announced by Project Korikath
 # on 8 January 2025 (facebook.com/projectkorikath). Profiles are the ones published with that
-# announcement, lightly copy-edited. No photos are used on the site.
+# announcement, lightly copy-edited. Photos only for members who supplied one (photo: true; files in assets/img/team/).
 members:
 - name: Dr. Josepha Elizabeth
   slug: josepha-elizabeth
@@ -24,6 +24,7 @@ members:
 
 
     Dr. Elizabeth is an activist of Women Support Initiative Forum (WSIF), the largest social media platform of Bangladesh to provide mental support and counseling to the women in need. She is still engaged with Scouts as a Rover Scout Leader, demonstrating a relentless pursuit of personal growth, discipline, and leadership. Her diverse experiences showcase a commitment to excellence, whether in healthcare, community service, personal challenges or volunteering.'
+  photo: true
 - name: Wasiul Bahar
   slug: wasiul-bahar
   role: Core organising team
@@ -200,6 +201,7 @@ members:
   - Volunteer, Bishwo Shahitto Kendro
   edition: 2025
   bio: Tasmim Wadud Surma is a Management Information Systems student at the University of Dhaka and an alumna of Holy Cross College, where she completed her HSC. Her journey in volunteerism began early, with active participation in the Red Crescent Society during her school years and consistent involvement with Bishwo Shahitto Kendro from class 6 to class 12. She also engaged in various voluntary initiatives throughout her college life. She is passionate about open knowledge, information accessibility, and empowering communities through knowledge-sharing initiatives.
+  photo: true
 - name: Avik Dey Samya
   slug: avik-dey-samya
   role: Core organising team
