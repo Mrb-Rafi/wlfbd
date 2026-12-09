@@ -151,6 +151,7 @@ members:
     Her passion for art and culture led her to establish Reverie, an initiative celebrating sustainable fashion and traditional Bangladeshi artistry. Maliha’s dedication to blending advocacy, creativity, and action reflects her goal to inspire transformation and advance inclusive progress in communities worldwide.'
 - name: Nafiz Ahmed
   slug: nafiz-ahmed
+  photo: true
   role: Core organising team
   titles:
   - Secretary of Conference Management, DRMC MUN Association
@@ -207,6 +208,7 @@ members:
   photo: true
 - name: Avik Dey Samya
   slug: avik-dey-samya
+  photo: true
   role: Core organising team
   titles:
   - President, Iccheferry
