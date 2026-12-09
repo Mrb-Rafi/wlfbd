@@ -84,6 +84,7 @@ members:
   bio: Tahsin Tasnim Talha is a student of Electronics and Communication Engineering with a passion for Arts and Graphic Design. He helped design the logos and branding elements for several Open Knowledge and Wikimedia communities in Bangladesh like Project Korikath and Korikath Knowledge. Currently as a student and graphic designer, he is enthusiastic in open education and its positive social impact on communities. Which is why he is constantly helping volunteers and organizers with their task so that they can do what they do best- spreading the open knowledge movement. His current plan is to evolve in the field of graphic design to help other people focus on their task. Which is why, he is constantly working on his skills in graphic design, marketing, leadership, and ideation.
 - name: Ahnaf Tahmid Manan
   slug: ahnaf-tahmid-manan
+  photo: true
   role: Core organising team
   titles:
   - Graphics and Visual Lead, Project Korikath

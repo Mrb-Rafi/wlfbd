@@ -23,7 +23,7 @@ TEMPLATE = ROOT / "templates" / "base.html"
 SITE_URL = "https://wlfbd.korikath.org"
 LICENCE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 COMMONS = "https://commons.wikimedia.org/wiki/"
-ASSET_VERSION = "32"
+ASSET_VERSION = "33"
 
 NAV = [("Home", "/"), ("Winners", "/winners/"), ("Gallery", "/gallery/"), ("Take part", "/participate/"), ("Editions", "/editions/"), ("Team", "/team/")]
 FOOTER_NAV = NAV + [("Licence", "/licence/")]   # the licence is linked from the footer only
@@ -628,7 +628,7 @@ def hero_slideshow(files: list[str], ctx: dict) -> str:
     )
 
 
-PORTRAIT_SIZES = {slug: (900, 1125) for slug in ("josepha-elizabeth", "tasmim-wadud-surma", "iftekhar-hossain-iftee", "wasiul-bahar", "avik-dey-samya", "nafiz-ahmed")}  # all portraits: 4:5, head and shoulders
+PORTRAIT_SIZES = {slug: (900, 1125) for slug in ("josepha-elizabeth", "tasmim-wadud-surma", "iftekhar-hossain-iftee", "wasiul-bahar", "avik-dey-samya", "nafiz-ahmed", "ahnaf-tahmid-manan")}  # all portraits: 4:5, head and shoulders
 
 
 def photo_copyright(m: dict) -> str:
