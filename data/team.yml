@@ -70,6 +70,7 @@ members:
   bio: Tanvir Anjum Adib has been an active contributor to Wikipedia for over seven years, amassing more than 150,000 global edits. He has organized workshops focused on Wikimedia projects and remains actively engaged in various on-wiki initiatives. In addition to his contributions to the Wikimedia movement, he is passionate about photography and graphic design. Currently pursuing an engineering degree in Chattogram, Adib is also an active member of a campus-based photography club.
 - name: Raida Tasnim
   slug: raida-tasnim
+  photo: true
   role: Core organising team
   titles:
   - Graphic designer, Wiki Loves Food Philippines 2024
